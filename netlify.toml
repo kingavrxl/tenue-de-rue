@@ -1,0 +1,66 @@
+# ============================================================
+#  Tenue de Rue — configuration Netlify
+#  Build : régénère config.js + produits.js depuis /data, puis
+#  validation stricte (JSON, schémas, fraîcheur). Si la validation
+#  échoue, Netlify N'ENVOIE PAS le nouveau site en production :
+#  l'ancienne version reste servie. C'est voulu.
+# ============================================================
+
+[build]
+  command = "node scripts/build.mjs && node scripts/validate.mjs"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ---------- Headers de sécurité (toutes les pages) ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    # CSP stricte : aucun script tiers, aucun style inline injecté en dur.
+    # Les pages légales et le site n'ont besoin de RIEN d'externe.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+
+# ---------- /admin (Decap CMS) : CSP élargie, jamais indexée ----------
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://unpkg.com https://api.github.com https://github.com https://identity.netlify.com; font-src 'self' data:; object-src 'none'; frame-ancestors 'self'"
+
+# ---------- Cache : assets fingerprintés par le contenu => long cache ----------
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# ---------- 404 : servir notre page stylée ----------
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

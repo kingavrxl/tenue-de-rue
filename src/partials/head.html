@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{CANONICAL}}">
+{{ROBOTS}}
+<meta name="theme-color" content="#16161A">
+
+<!-- Open Graph / partage social -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{{NOM}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Icônes -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<!-- Polices : préchargement self-hosté, subset latin -->
+<link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<!-- Données de la boutique : chargées avant le rendu, jamais de flash -->
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/produits.js" defer></script>
+<script src="{{SCHEMA_FILE}}" defer></script>
+<script src="assets/js/main.js" defer></script>
+{{PAGE_SCRIPTS}}</head>
+<body class="page-{{PAGE}} has-sticky-cta">
+<a class="skip-link" href="#contenu">Aller au contenu</a>

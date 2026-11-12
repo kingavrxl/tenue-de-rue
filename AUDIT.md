@@ -40,3 +40,20 @@ Recherche de preuves réelles AVANT validation du plan :
 - **Droit de rétractation (art. L221-3 / L221-18 Code de la consommation)** : Légifrance inaccessible depuis cet environnement (403) ; qualification juridique click & collect renvoyée à « À VALIDER avec avocat/expert-comptable » — non tranchée par nous, conformément au brief.
 - **web_search** : endpoint en échec (401, configuration côté utilisateur) — les vérifications ont été faites par web_fetch sur sources primaires (RDAP officielles) uniquement.
 - Aucun code écrit : le plan attend ta validation ; ces vérifications réduisent le risque n°1 (le nom) avant que tu valides.
+
+## Étape 3 — Fondations + Étape 4 — Design system (2026-11-12, round 4)
+
+**Livrables cette ronde** : génération complète des médias placeholders, premier build/validation exécutés, correctifs.
+
+- Assets générés et vérifiés : 19 JPG EXEMPLE (produits/catégories/vu-à-la-boutique/og/hero-poster, 10–86 Ko) + apple-touch-icon.png 180×180 + hero.mp4 (10,00 s H.264 High yuv420p 720p, 61 Ko) + hero.webm (VP9, 100 Ko). Palette unique (anthracite/carbone/crème/orange). Mention « EXEMPLE — photo à remplacer » sur chaque visuel. Générateurs commités (`scripts/generate-media.ps1`, `scripts/generate-video.ps1`, 100 % natif Windows + ffmpeg hors dépôt).
+- Bug trouvé & corrigé : produits.json contenait des IDs et chemins accentués (`EXEMPLE-survetement-noir-crème`, `exemple-survetement-gris-chiné`) violant la règle slug `^[A-Za-z0-9-]+$` → renommés ; chemins photos alignés (`exemple-body-poitrine-reve.jpg`, `exemple-chaussettes-crew-3paires.jpg`, `exemple-bandeau-headband-noir.jpg`).
+- Bug trouvé & corrigé : `hero-poster.jpg` et `og-tenue-de-rue.jpg` générés mais jamais écrits (fonctions définies, jamais appelées) → appels ajoutés.
+- Bug trouvé & corrigé : références `.webp` → toutes les pages en `.jpg` (un seul format, cohérent avec le générateur).
+- Bug trouvé & corrigé : `validate.mjs` comparait config.js avec un préfixe GEN tronqué → toujours faux ; alignement exact (build déterministe). Ajout `--dev` : placeholders `[À COMPLÉTER]` = avertissement local ; **strict par défaut (Netlify) = échec** → impossible de publier avec des identités fictives.
+- Bug trouvé & corrigé : apple-touch-icon référencé sans chemin (`apple-touch-icon.png` → 404) → corrigé en `assets/img/apple-touch-icon.png`.
+- Bug trouvé & corrigé (sécu/process) : BOM UTF-8 ajouté par `Set-Content` PowerShell → cassait `JSON.parse` ; BOM retiré de tous les fichiers du dépôt ; écrire désormais avec `[System.IO.File]::WriteAllText`.
+- Bug trouvé & corrigé : `<meta description>` catalogue imbriquait `{{STOCK_MAJ}}` → tokens non (doublement) résolus → description réécrite sans token ; titre mentionnait un fragment « à [À COMPLÉTER ville] » → corrigé en « Catalogue streetwear en stock, réservation WhatsApp ».
+- Bug trouvé & corrigé (SEO) : sitemap.xml incluait des pages `noindex` et 404.html → build.mjs exclut désormais `robots=noindex` et page 404.
+- Vérifié EN EXÉCUTANT : build OK (10 pages + 11 fiches article) · validation --dev OK · 12/12 pages répondent 200 (404 propre avec statut 404 et page personnalisée) · tous les assets clés 200 · aucune balise `{{TOKEN}}` résiduelle · sitemap/robots corrects.
+- Limites connues : 400 occurrences `[À COMPLÉTER]` bloquantes en mode strict (par design — identités réelles requises avant mise en ligne) · INPI/EUIPO et Qualif C&C à valider · visuels EXEMPLE à remplacer.
+- **Le serveur de prévisualisation (serve.mjs, port 4173) tourne encore dans le terminal** ; arrêté en fin de session si besoin.

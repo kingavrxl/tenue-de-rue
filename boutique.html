@@ -1,0 +1,197 @@
+<!-- @meta title="La Boutique — Tenue de Rue à [À COMPLÉTER ville]" description="Adresse, horaires d'ouverture, téléphone et photos de la boutique Tenue de Rue : streetwear en stock à [À COMPLÉTER ville]." canonical="/boutique.html" page="boutique" og_title="La Boutique — Tenue de Rue" og_description="Adresse, horaires, téléphone. En stock, en vrai, à côté de chez toi." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Boutique — Tenue de Rue à [À COMPLÉTER ville]</title>
+<meta name="description" content="Adresse, horaires d'ouverture, téléphone et photos de la boutique Tenue de Rue : streetwear en stock à [À COMPLÉTER ville].">
+<link rel="canonical" href="https://www.tenue-de-rue.fr/boutique.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16161A">
+
+<!-- Open Graph / partage social -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tenue de Rue">
+<meta property="og:title" content="La Boutique — Tenue de Rue">
+<meta property="og:description" content="Adresse, horaires, téléphone. En stock, en vrai, à côté de chez toi.">
+<meta property="og:url" content="https://www.tenue-de-rue.fr/boutique.html">
+<meta property="og:image" content="https://www.tenue-de-rue.fr/assets/img/og-tenue-de-rue.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Icônes -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<!-- Polices : préchargement self-hosté, subset latin -->
+<link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<!-- Données de la boutique : chargées avant le rendu, jamais de flash -->
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/produits.js" defer></script>
+<script src="assets/js/schema/store.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body class="page-boutique has-sticky-cta">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="drop-band" data-drop-band>Drop chaque mercredi — nouvelles pièces, stock limité en boutique</div>
+  <div class="container site-header__inner">
+    <a class="wordmark" href="index.html" aria-label="Tenue de Rue — accueil">
+      <svg class="wordmark__svg" viewBox="0 0 190 32" role="img" aria-label="Tenue de Rue" xmlns="http://www.w3.org/2000/svg">
+        <!-- Monogramme carré -->
+        <rect x="0" y="0" width="32" height="32" rx="7" fill="#FF5C00"/>
+        <text x="16" y="22.5" text-anchor="middle" font-family="Anton, Inter, sans-serif" font-size="17" fill="#16161A">TDR</text>
+        <!-- Wordmark -->
+        <text x="42" y="23" font-family="Anton, Inter, sans-serif" font-size="21.5" letter-spacing="0.5" fill="#F4F0E8">TENUE DE RUE</text>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html" data-page="accueil">Accueil</a></li>
+        <li><a class="site-nav__link" href="catalogue.html" data-page="catalogue">Catalogue</a></li>
+        <li><a class="site-nav__link" href="boutique.html" data-page="boutique">La Boutique</a></li>
+        <li><a class="site-nav__link" href="faq.html" data-page="faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--accent btn--sm header-cta" href="https://wa.me/[À COMPLÉTER — wa.me sans + ni espaces, ex. 33612345678]?text=Bonjour%20!%20Je%20veux%20r%C3%A9server%20une%20pi%C3%A8ce%20-%20vu%20sur%20votre%20site">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.29-1.12a9.87 9.87 0 0 0 5.7 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-2.47.65.66-2.4-.2-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.52 3.68-8.2 8.21-8.2a8.17 8.17 0 0 1 5.8 2.4 8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.27-8.17 8.27zm4.52-6.13c-.25-.12-1.47-.72-1.69-.8-.23-.08-.4-.13-.57.13-.17.25-.65.8-.8.97-.15.16-.3.18-.55.06-.25-.12-1.04-.38-1.99-1.22a7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.43 1.02 2.6.13.16 1.76 2.69 4.27 3.78.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>
+      Réserver
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="index.html">Accueil</a></li>
+      <li><a class="mobile-menu__link" href="catalogue.html">Catalogue</a></li>
+      <li><a class="mobile-menu__link" href="boutique.html">La Boutique</a></li>
+      <li><a class="mobile-menu__link" href="contact.html">Contact</a></li>
+      <li><a class="mobile-menu__link" href="faq.html">FAQ</a></li>
+      <li><a class="mobile-menu__link" href="tel:[À COMPLÉTER — ex. +33478000000]">[À COMPLÉTER — ex. 04 78 00 00 00]</a></li>
+    </ul>
+  </div>
+</header>
+<main id="contenu">
+
+
+<section class="section" aria-labelledby="titres-boutique">
+  <div class="container">
+    <p class="kicker">Une seule adresse, pas de compte en ligne</p>
+    <h1 id="titres-boutique">La Boutique</h1>
+    <p class="u-text-2 u-mt-3">Pas d'envoi, pas de compte : tu essaies, tu paies en boutique (CB, espèces, sans contact). Pièce d'identité pour tout retrait click &amp; collect.</p>
+
+    <div class="info-grid u-mt-6">
+      <div class="info-panel">
+        <p class="filtre-label filtre-label--top">Adresse</p>
+        <p class="u-mt-4"><strong>[À COMPLÉTER — 12 rue Exemple]</strong><br><br>[À COMPLÉTER — ex. 69001] [À COMPLÉTER — ex. Lyon]</p>
+        <a class="btn btn--ghost btn--block u-mt-5" href="[À COMPLÉTER — lien Google Maps court, ex. https://maps.app.goo.gl/xxxx]" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Ouvrir dans Google Maps
+        </a>
+        <p class="filtre-label u-mt-6">Téléphone</p>
+        <p class="u-mt-4"><a class="btn btn--ghost btn--block" href="tel:[À COMPLÉTER — ex. +33478000000]">[À COMPLÉTER — ex. 04 78 00 00 00]</a></p>
+        <p class="filtre-label u-mt-6">Email</p>
+        <p class="u-mt-4"><a class="section__link" href="mailto:[À COMPLÉTER — ex. contact@tenue-de-rue.fr]">[À COMPLÉTER — ex. contact@tenue-de-rue.fr]</a></p>
+      </div>
+
+      <div class="info-panel">
+        <p class="filtre-label filtre-label--top">Horaires</p>
+        <ul class="horaires">
+          <li class="horaires__item"><span>Lundi</span><span>Fermé</span></li>
+        <li class="horaires__item"><span>Mardi</span><span>11h00 – 19h30</span></li>
+        <li class="horaires__item"><span>Mercredi</span><span>11h00 – 19h30</span></li>
+        <li class="horaires__item"><span>Jeudi</span><span>11h00 – 19h30</span></li>
+        <li class="horaires__item"><span>Vendredi</span><span>11h00 – 20h00</span></li>
+        <li class="horaires__item"><span>Samedi</span><span>10h00 – 19h00</span></li>
+        <li class="horaires__item"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+        <p class="stock-ligne__date u-mt-4">Fermé les jours fériés. Les drops du mercredi commencent à 11h30 précises.</p>
+      </div>
+    </div>
+
+    <h2 class="u-mt-6">L'intérieur</h2>
+    <div class="vu-grid u-mt-5">
+      <figure class="vu-item"><img src="assets/img/vu-2.jpg" alt="EXEMPLE — Intérieur de la boutique, vue des portants" width="480" height="480" loading="lazy" decoding="async"></figure>
+      <figure class="vu-item"><img src="assets/img/vu-3.jpg" alt="EXEMPLE — Détail des tissus et broderies" width="480" height="480" loading="lazy" decoding="async"></figure>
+      <figure class="vu-item"><img src="assets/img/vu-4.jpg" alt="EXEMPLE — Le comptoir d'essayage et la caisse" width="480" height="480" loading="lazy" decoding="async"></figure>
+      <figure class="vu-item"><img src="assets/img/vu-1.jpg" alt="EXEMPLE — Devanture de la boutique côté rue" width="480" height="480" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="stock-ligne__date u-mt-3">EXEMPLE — photos de l'intérieur à remplacer par de vraies prises de vue (checklist shooting dans le README).</p>
+  </div>
+</section>
+
+</main>
+
+<!-- CTA sticky mobile : WhatsApp toujours à portée de pouce (≥48 px) -->
+<div class="sticky-cta" aria-label="Réserver en boutique">
+  <a class="btn btn--ghost" href="tel:[À COMPLÉTER — ex. +33478000000]" aria-label="Appeler la boutique">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 11.91a16 16 0 0 0 6 6l3.27-1.27a2 2 0 0 1 2.11.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler
+  </a>
+  <a class="btn btn--accent" href="https://wa.me/[À COMPLÉTER — wa.me sans + ni espaces, ex. 33612345678]?text=Bonjour%20!%20Je%20veux%20r%C3%A9server%20une%20pi%C3%A8ce%20-%20vu%20sur%20votre%20site">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.29-1.12a9.87 9.87 0 0 0 5.7 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-2.47.65.66-2.4-.2-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.52 3.68-8.2 8.21-8.2a8.17 8.17 0 0 1 5.8 2.4 8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.27-8.17 8.27zm4.52-6.13c-.25-.12-1.47-.72-1.69-.8-.23-.08-.4-.13-.57.13-.17.25-.65.8-.8.97-.15.16-.3.18-.55.06-.25-.12-1.04-.38-1.99-1.22a7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.43 1.02 2.6.13.16 1.76 2.69 4.27 3.78.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>
+    WhatsApp — Réserver
+  </a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <svg class="wordmark__svg" viewBox="0 0 190 32" role="img" aria-label="Tenue de Rue" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="32" height="32" rx="7" fill="#FF5C00"/>
+          <text x="16" y="22.5" text-anchor="middle" font-family="Anton, Inter, sans-serif" font-size="17" fill="#16161A">TDR</text>
+          <text x="42" y="23" font-family="Anton, Inter, sans-serif" font-size="21.5" letter-spacing="0.5" fill="#F4F0E8">TENUE DE RUE</text>
+        </svg>
+        <p class="footer-baseline">La rue en stock. La sélection streetwear en boutique à [À COMPLÉTER — ex. Lyon] — joggers, baggies, survêtements, bodys.</p>
+        <p class="tag-tagcourt footer-baseline">Tag court · Capsules limitées</p>
+      </div>
+      <nav aria-label="Plan du site">
+        <p class="footer-title">La boutique</p>
+        <ul class="footer-list">
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="click-and-collect.html">Click &amp; Collect</a></li>
+          <li><a href="boutique.html">Horaires &amp; adresse</a></li>
+          <li><a href="faq.html">FAQ — tailles, échanges</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-title">Nous joindre</p>
+        <ul class="footer-list">
+          <li>[À COMPLÉTER — 12 rue Exemple]<br>[À COMPLÉTER — ex. 69001] [À COMPLÉTER — ex. Lyon]</li>
+          <li><a href="tel:[À COMPLÉTER — ex. +33478000000]">[À COMPLÉTER — ex. 04 78 00 00 00]</a></li>
+          <li><a href="mailto:[À COMPLÉTER — ex. contact@tenue-de-rue.fr]">[À COMPLÉTER — ex. contact@tenue-de-rue.fr]</a></li>
+          <li><a href="[À COMPLÉTER — https://www.instagram.com/tenue.de.rue/]" rel="me noopener" target="_blank">Instagram @[À COMPLÉTER — @handle, ex. tenue.de.rue]</a></li>
+        </ul>
+      </div>
+      <nav aria-label="Légal">
+        <p class="footer-title">Légal</p>
+        <ul class="footer-list">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="politique-echanges.html">Échanges &amp; retours en boutique</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tenue de Rue. Tous droits réservés.</span>
+      <span>Site statique, sans cookies publicitaires. <a href="politique-confidentialite.html">En savoir plus</a></span>
+      <span>Hébergé par <a href="https://www.netlify.com" rel="noopener" target="_blank">Netlify</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+

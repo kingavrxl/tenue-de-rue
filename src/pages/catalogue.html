@@ -1,0 +1,38 @@
+<!-- @meta title="Tenue de Rue — Catalogue streetwear en stock, réservation WhatsApp" description="Le catalogue de la boutique : joggers, baggies, survêtements, bodys, accessoires. Filtres catégorie, taille, couleur. Stock réel — réservation WhatsApp, retrait en boutique." canonical="/catalogue.html" page="catalogue" pagejs="catalogue.js" og_title="Catalogue — Tenue de Rue" og_description="Stock réel en boutique. Filtre par catégorie, taille, couleur." -->
+{{> head}}
+{{> header}}
+
+<section class="section" aria-labelledby="titres-catalogue">
+  <div class="container">
+    <p class="kicker">Le stock réel</p>
+    <h1 id="titres-catalogue">Catalogue</h1>
+    <p class="u-text-2 u-mt-3">Tout le stock de la boutique, vérifié chaque semaine.</p>
+    <div class="catalogue-bar" role="search" aria-label="Filtrer le catalogue">
+      <div class="recherche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="recherche-input" placeholder="Chercher un article, une couleur…" aria-label="Recherche instantanée dans le catalogue" autocomplete="off">
+      </div>
+      <p class="filtre-label" id="label-categorie">Catégorie</p>
+      <div class="chips" id="filtre-categorie" role="group" aria-labelledby="label-categorie"></div>
+      <p class="filtre-label" id="label-taille">Taille</p>
+      <div class="chips" id="filtre-taille" role="group" aria-labelledby="label-taille"></div>
+      <p class="filtre-label" id="label-couleur">Couleur</p>
+      <div class="chips" id="filtre-couleur" role="group" aria-labelledby="label-couleur"></div>
+    </div>
+    <div class="catalogue-meta">
+      <p><strong id="catalogue-count">—</strong> article(s)</p>
+      <p class="stock-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Stock mis à jour le {{STOCK_MAJ_FR}} — la pièce peut partir entre cet affichage et votre visite.
+      </p>
+    </div>
+    <div class="produits-grid" id="catalogue-grid" aria-live="polite"></div>
+    <div id="catalogue-vide" hidden>
+      <p class="u-text-2">Rien ne correspond à ces filtres. Essaie d'élargir — ou demande à la boutique, on a peut-être la pièce en réserve.</p>
+      <p class="u-mt-4"><button class="btn btn--ghost" id="catalogue-reset" type="button">Réinitialiser les filtres</button></p>
+      <p class="u-mt-3"><a class="section__link" href="https://wa.me/{{WHATSAPP}}?text=Bonjour%20!%20Vous%20avez%20peut-%C3%AAtre%20ce%20que%20je%20cherche%20en%20boutique%20%3F">Demander sur WhatsApp →</a></p>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

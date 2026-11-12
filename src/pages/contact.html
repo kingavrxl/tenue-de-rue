@@ -1,0 +1,66 @@
+<!-- @meta title="Contact — Tenue de Rue, WhatsApp direct avec la boutique" description="La boutique Tenue de Rue répond en journée sur WhatsApp : disponibilité, tailles, retrait. Téléphone, email, Instagram et formulaire." canonical="/contact.html" page="contact" pagejs="forms.js" og_title="Contact — Tenue de Rue" og_description="Réponse rapide sur WhatsApp, en journée." -->
+{{> head}}
+{{> header}}
+
+<section class="section" aria-labelledby="titres-contact">
+  <div class="container">
+    <p class="kicker">La réponse la plus rapide</p>
+    <h1 id="titres-contact">Contact</h1>
+    <p class="u-text-2 u-mt-3">En journée, on répond <strong>{{DELAI_REPONSE}}</strong> sur WhatsApp. Pour réserver une pièce précise, préfère <a class="section__link li-inline" href="click-and-collect.html">Click &amp; Collect</a>.</p>
+
+    <a class="btn btn--accent btn--block u-mt-5" href="https://wa.me/{{WHATSAPP}}?text=Bonjour%20!%20J%27ai%20une%20question%20sur%20la%20boutique">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.29-1.12a9.87 9.87 0 0 0 5.7 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-2.47.65.66-2.4-.2-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.52 3.68-8.2 8.21-8.2a8.17 8.17 0 0 1 5.8 2.4 8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.27-8.17 8.27z"/></svg>
+      WhatsApp — écrire à la boutique
+    </a>
+
+    <div class="info-grid u-mt-5">
+      <div class="info-panel">
+        <p class="filtre-label filtre-label--top">Aussi par</p>
+        <ul class="footer-list u-mt-4">
+          <li>Téléphone : <a href="tel:{{TEL_INT}}">{{TEL_AFFICHE}}</a></li>
+          <li>Email : <a href="mailto:{{EMAIL}}">{{EMAIL_DISPLAY}}</a></li>
+          <li>Instagram : <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">@{{INSTAGRAM_HANDLE}}</a></li>
+          <li>Adresse : {{ADRESSE_L1}}, {{CP}} {{VILLE}} — <a href="{{MAPS_URL}}" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+        <p class="stock-ligne__date u-mt-4">Pas de réponse immédiate ? On est probablement sous le portant au milieu de la boutique — on rappelle dès que possible.</p>
+      </div>
+
+      <form class="info-panel" id="form-contact" name="contact" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field" action="/contact.html">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="honeypot" aria-hidden="true"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="champ">
+          <label for="c-nom">Nom <span class="req" aria-hidden="true">*</span></label>
+          <input id="c-nom" name="nom" type="text" required maxlength="80" autocomplete="name">
+          <p class="champ__erreur">Nom requis.</p>
+        </div>
+        <div class="champ u-mt-4">
+          <label for="c-tel">Téléphone ou email <span class="req" aria-hidden="true">*</span></label>
+          <input id="c-tel" name="rappel" type="text" required maxlength="80" autocomplete="tel" placeholder="06… ou ton@email.fr">
+          <p class="champ__erreur">Comment te recontacter ?</p>
+        </div>
+        <div class="champ u-mt-4">
+          <label for="c-message">Ton message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="c-message" name="message" required maxlength="800" placeholder="Ta question, une taille, une pièce précise…"></textarea>
+          <p class="champ__erreur">Message requis (800 caractères max).</p>
+        </div>
+
+        <div class="consentement u-mt-4">
+          <input type="checkbox" id="c-rgpd" name="consentement" required>
+          <label for="c-rgpd">J'accepte que mes coordonnées soient utilisées uniquement pour répondre à ce message, conservées 24 mois max. Voir la <a href="politique-confidentialite.html">politique de confidentialité</a>. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+
+        <button class="btn btn--ghost btn--block u-mt-4" type="submit">Envoyer le message</button>
+      </form>
+
+      <div class="form-confirmation u-mt-5" id="confirmation-contact" role="status" aria-live="polite">
+        <p class="kicker">Message envoyé</p>
+        <h2>Bien reçu.</h2>
+        <p class="u-text-2 u-mt-4">On te répond en journée — souvent <strong>{{DELAI_REPONSE}}</strong>. En attendant, le plus rapide reste WhatsApp.</p>
+        <a class="btn btn--accent u-mt-5" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

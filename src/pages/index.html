@@ -1,0 +1,140 @@
+<!-- @meta title="Tenue de Rue — Boutique streetwear à [À COMPLÉTER ville] | Joggers, baggies, survêtements" description="Boutique streetwear à [À COMPLÉTER ville] : joggers, baggies, survêtements, bodys. Vraie disponibilité en boutique — réserve en 1 tap via WhatsApp, retrait sous 48 h. Drop chaque mercredi." canonical="/" page="accueil" pagejs="accueil.js" og_title="Tenue de Rue — La rue en stock." og_description="La sélection streetwear en boutique : stock réel, réservation WhatsApp, retrait en boutique sous 48 h." -->
+{{> head}}
+{{> header}}
+
+<!-- ===== HERO : vidéo muette en boucle, affiche en priorité ===== -->
+<section class="hero" aria-label="Tenue de Rue — boutique streetwear">
+  <video class="hero__media" autoplay muted playsinline loop preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/hero.webm" type="video/webm">
+    <source src="assets/video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="hero__overline"><span class="dot" aria-hidden="true"></span> Drop chaque mercredi · {{VILLE_H1}}</p>
+    <h1 class="hero__title">La rue<br>en <em>stock.</em></h1>
+    <p class="hero__baseline">Joggers, baggies, survêtements et bodys. Le vrai stock de la boutique, réservable en 1 tap — retrait sans paiement sous 48 h.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--accent" href="catalogue.html">Voir le catalogue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="click-and-collect.html">Réserver en boutique</a>
+    </div>
+    <p class="hero__note">Vérifié chaque semaine · Stock mis à jour le {{STOCK_MAJ_FR}} · Échange gratuit en boutique sous 14 jours</p>
+  </div>
+</section>
+
+<!-- ===== NOUVEAUTÉS / DROP DE LA SEMAINE ===== -->
+<section class="section section--tight" aria-labelledby="titres-nouveautes">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="kicker">Le drop de la semaine</p>
+        <h2 id="titres-nouveautes">Nouveautés en boutique</h2>
+      </div>
+      <a class="section__link" href="catalogue.html">Voir tout le catalogue →</a>
+    </div>
+    <div class="produits-grid" id="nouveautes-grid" aria-live="polite"></div>
+    <noscript>
+      <p class="hero__note" class="u-mt-4 hero__note">JavaScript est désactivé de ton côté : le catalogue complet est disponible sur <a href="catalogue.html">catalogue.html</a>.</p>
+    </noscript>
+  </div>
+</section>
+
+<!-- ===== CATÉGORIES ===== -->
+<section class="section" aria-labelledby="titres-categories">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="kicker">La sélection</p>
+        <h2 id="titres-categories">Catégories</h2>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card" href="catalogue.html?categorie=Joggers">
+        <img class="cat-card__img" src="assets/img/cat-joggers.jpg" alt="EXEMPLE — Jogger cargo noir porté, vue boutique" width="480" height="640" loading="lazy" decoding="async">
+        <span class="cat-card__scrim" aria-hidden="true"></span>
+        <span class="cat-card__body"><span class="cat-card__title">Joggers</span><span class="cat-card__count" data-cat-count="Joggers">—</span></span>
+      </a>
+      <a class="cat-card" href="catalogue.html?categorie=Baggies">
+        <img class="cat-card__img" src="assets/img/cat-baggies.jpg" alt="EXEMPLE — Baggy denim brut, silhouette streetwear" width="480" height="640" loading="lazy" decoding="async">
+        <span class="cat-card__scrim" aria-hidden="true"></span>
+        <span class="cat-card__body"><span class="cat-card__title">Baggies</span><span class="cat-card__count" data-cat-count="Baggies">—</span></span>
+      </a>
+      <a class="cat-card" href="catalogue.html?categorie=Survêtements">
+        <img class="cat-card__img" src="assets/img/cat-survetements.jpg" alt="EXEMPLE — Survêtement noir et crème, ensemble deux pièces" width="480" height="640" loading="lazy" decoding="async">
+        <span class="cat-card__scrim" aria-hidden="true"></span>
+        <span class="cat-card__body"><span class="cat-card__title">Survêtements</span><span class="cat-card__count" data-cat-count="Survêtements">—</span></span>
+      </a>
+      <a class="cat-card" href="catalogue.html?categorie=Bodys">
+        <img class="cat-card__img" src="assets/img/cat-bodys.jpg" alt="EXEMPLE — Body manches longues noir, base technique" width="480" height="640" loading="lazy" decoding="async">
+        <span class="cat-card__scrim" aria-hidden="true"></span>
+        <span class="cat-card__body"><span class="cat-card__title">Bodys</span><span class="cat-card__count" data-cat-count="Bodys">—</span></span>
+      </a>
+      <a class="cat-card" href="catalogue.html?categorie=Accessoires">
+        <img class="cat-card__img" src="assets/img/cat-accessoires.jpg" alt="EXEMPLE — Casquette 5 panneaux et chaussettes crew" width="480" height="640" loading="lazy" decoding="async">
+        <span class="cat-card__scrim" aria-hidden="true"></span>
+        <span class="cat-card__body"><span class="cat-card__title">Accessoires</span><span class="cat-card__count" data-cat-count="Accessoires">—</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VU À LA BOUTIQUE ===== -->
+<section class="section section--tight" aria-labelledby="titres-vu">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="kicker">Preuve, pas promesse</p>
+        <h2 id="titres-vu">Vu à la boutique</h2>
+      </div>
+      <a class="section__link" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">@{{INSTAGRAM_HANDLE}} →</a>
+    </div>
+    <div class="vu-grid">
+      <figure class="vu-item"><img src="assets/img/vu-1.jpg" alt="EXEMPLE — Façade de la boutique, enseigne sur rue commerçante" width="480" height="480" loading="lazy" decoding="async"></figure>
+      <figure class="vu-item"><img src="assets/img/vu-2.jpg" alt="EXEMPLE — Intérieur boutique, portant de joggers" width="480" height="480" loading="lazy" decoding="async"></figure>
+      <figure class="vu-item"><img src="assets/img/vu-3.jpg" alt="EXEMPLE — Détail broderie sur un survêtement noir" width="480" height="480" loading="lazy" decoding="async"></figure>
+      <figure class="vu-item"><img src="assets/img/vu-4.jpg" alt="EXEMPLE — Le comptoir et les casquettes en présentoir" width="480" height="480" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="stock-ligne__date u-mt-3">EXEMPLE — Photos de la boutique à remplacer par de vraies prises de vue (voir checklist README).</p>
+  </div>
+</section>
+
+<!-- ===== DROPS DU MERCREDI ===== -->
+<section class="section section--tight" aria-labelledby="titres-drops">
+  <div class="container">
+    <div class="info-panel panel-split">
+      <div class="panel-split__texte">
+        <p class="kicker">Le rituel</p>
+        <h2 id="titres-drops">Chaque mercredi,<br>un drop.</h2>
+        <p class="u-text-2 u-mt-4">De nouvelles pièces déposées en boutique chaque mercredi dès 11h30. Réassorts limités, taillés au compte-goutte — les pièces partent, elles ne reviennent pas.</p>
+        <p class="stock-ligne__date u-mt-3">En boutique uniquement · Pas de restock en ligne · Le meilleur moyen d'être prévenu·e : WhatsApp.</p>
+      </div>
+      <a class="btn btn--accent" href="https://wa.me/{{WHATSAPP}}?text=Bonjour%20!%20Pr%C3%A9venez-moi%20du%20drop%20du%20mercredi">Être prévenu·e du drop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM + GOOGLE MAPS ===== -->
+<section class="section" aria-labelledby="titres-nous-trouver">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-panel">
+        <p class="kicker">Instagram</p>
+        <h2 id="titres-nous-trouver">Le drop<br>en avant-première.</h2>
+        <p class="u-text-2 u-mt-4">Les pièces arrivent d'abord sur le compte — les disponibilités et les tailles partantes y sont postées en temps réel le mercredi matin.</p>
+        <a class="btn btn--ghost u-mt-5" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">Ouvrir @{{INSTAGRAM_HANDLE}}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+      <div class="info-panel">
+        <p class="kicker">La boutique</p>
+        <h2>Nous trouver.</h2>
+        <p class="u-mt-4"><strong>{{ADRESSE_L1}}</strong><br>{{CP}} {{VILLE}}</p>
+        <p class="u-mt-3"><a class="btn btn--ghost btn--sm" href="tel:{{TEL_INT}}">{{TEL_AFFICHE}}</a></p>
+        <a class="section__link li-inline u-mt-4" href="{{MAPS_URL}}" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> footer}}
