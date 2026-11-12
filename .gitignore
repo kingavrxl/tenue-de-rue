@@ -1,0 +1,18 @@
+# Dépendances (si des outils sont ajoutés plus tard)
+node_modules/
+
+# Secrets et environnements locaux — JAMAIS dans Git
+.env
+.env.*
+!.env.example
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Artefacts locaux
+dist/
+.netlify/
