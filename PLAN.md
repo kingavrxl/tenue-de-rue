@@ -40,7 +40,7 @@ clics `wa.me`/semaine · réservations/semaine · vues GBP · abonnés IG · dé
 
 > ⚠️ Règle absolue : **aucune mise en page finale ni impression avant vérification INPI + EUIPO + domaines (.fr / .com)**. Si le nom est pris → bascule sur l'option validée suivante ou nouveau nom. Jamais de « tiret ajouté ».
 
-### Option A — **DISTRICT** (recommandation)
+### Option A — **DISTRICT** (reco initiale du brief — domaines indisponibles, voir tableau)
 - Wordmark **Anton** (Google Fonts, `display=swap`), baseline « La rue en stock. »
 - Monogramme carré « **D.** » (favicon, og:image, enseigne, sacs).
 - Sobre, brandable, non dépendant de la ville, tient sur enseigne et avatar IG.
@@ -54,7 +54,16 @@ clics `wa.me`/semaine · réservations/semaine · vues GBP · abonnés IG · dé
 - Éditorial, fort en édito et drops.
 - Usage générique très élevé (risque confusions INPI + domaines pris probables).
 
-**Ma recommandation : A (DISTRICT)**, avec B en repli si A échoue INPI/domaine. C écartée sauf si tu la préfères — je le déconseille.
+**Ma recommandation (révisée le 2026-11-12 suite à vérification RDAP — voir ci-dessous) : Option B « TENUE DE RUE »**, seule option dont les domaines exacts `.fr` ET `.com` sont libres. Option A écartée à ce stade (domaines exacts pris) ; Option C écartée (domaines pris + usage générique). **INPI reste à vérifier par toi avant tout achat/impression.**
+
+### Vérification domaines — résultats RDAP réels (2026-11-12, sources : rdap.nic.fr / rdap.verisign.com)
+| Nom | .fr | .com |
+|---|---|---|
+| **DISTRICT** (option A) | ❌ PRIS — enregistré 2007-06-28, parqué « thisdomain.forsale » (expiration 2027-07-15) | ❌ PRIS — enregistré 2002-09-13, parqué Afternic/GoDaddy (expiration 2034-09-13) |
+| **TENUE DE RUE** (option B) | ✅ **LIBRE** (RDAP NOT_FOUND) | ✅ **LIBRE** (RDAP 404) |
+| **MOUVEMENT** (option C) | ❌ PRIS — Les Éditions Secondes (expiration 2027-02-13) | ❌ PRIS — OVH (renouvelé depuis 1998, expire 2026-12-13) |
+
+Règle appliquée : pas de tiret ajouté / variante bidouillée pour forcer un nom pris. Si tu tiens malgré tout à DISTRICT : la seule voie est l'achat des domaines au parkér (prix inconnus, possiblement à 4–5 chiffres) — décision tien, budget tien. Sinon : **B**.
 
 ### Palette (mesurée, pas estimée)
 | Token | Hex | Usage | Ratio mesuré |
@@ -272,8 +281,8 @@ window.BOUTIQUE = {
 
 ## 17. Ce qu'il me faut de toi pour finaliser (liste ouverte)
 
-1. **Validation du branding** (DISTRICT / TENUE DE RUE / MOUVEMENT) — ou je code l'option A par défaut ?
-2. **Validation du domaine cible** : veux-tu un domaine `.fr` ? (nom à vérifier AVANT achat — vérification INPI/domaine à faire, idéalement par toi ou ta requête)
+1. **Branding** : recommandation révisée → **TENUE DE RUE** (domaines `.fr` et `.com` **vérifiés libres** le 2026-11-12 via RDAP ; DISTRICT et MOUVEMENT ont les domaines exacts pris). Valides-tu B, ou tu veux acheter les domaines DISTRICT au parkér (décision à ton budget) ? Dans tous les cas, **INPI (classe 25) + EUIPO restent à vérifier avant achat** — je ne peux pas faire cette vérification à ta place.
+2. **Domaine cible** : `tenue-de-rue.fr` **libre** (vérifié) — confirmes-tu `.fr` (+ `.com` conseillé en défensive, ~10–15 €/an chacun, chez OVH/Gandi au nom du patron) ?
 3. Les **identités légales** (éditeur, SIRET, directeur de publication, email, tel, adresse, horaires réels) — tu as choisi « [À COMPLÉTER] » dans le code ; je te rappellerai ces champs à la mise en ligne (checklist GBP).
 4. **Photos/vidéo** : checklist shooting fournie — les vrais visuels remplaceront les placeholders banque progressivement (le site marche déjà sans).
 5. Confirmation : **formulaires via Netlify Forms** (nécessite compte Netlify + dépôt GitHub au nom du patron lors de la mise en ligne — je ne peux pas créer ces comptes pour toi).

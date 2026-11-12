@@ -29,3 +29,14 @@ Auto-critique du plan (voir PLAN.md, section « Auto-évaluation ») :
   sous celui du prestataire — inscrit dans le plan et le README.
 - Points ouverts maintenus (non bloquants pour le plan) : vérif INPI/domaine,
   qualifications juridiques, identités légales réelles ([À COMPLÉTER]).
+
+## Étape 2 — Vérifications externes (2026-11-12, round 2)
+
+Recherche de preuves réelles AVANT validation du plan :
+
+- **Domaines (RDAP officiel nic.fr / verisign.com)** : district.fr PRIS (2007, parké forsale) · district.com PRIS (2002, Afternic) · mouvement.fr PRIS (Les Éditions Secondes) · mouvement.com PRIS (OVH 1998) · **tenue-de-rue.fr LIBRE** · **tenue-de-rue.com LIBRE**.
+  → Recommandation branding révisée : A ne tient pas ses domaines ; **B TENUE DE RUE devient la reco** (SEO FR fort en bonus). PLAN.md mis à jour. INPI (classe 25) reste à faire vérifier par le patron — aucune affirmation de disponibilité INPI n'est faite ici.
+- **Mixkit** : licence confirmée lisible — chaque item a sa propre licence (Free vs Restricted License) ; CGU à re-vérifier item par item au téléchargement, capture archivée. Pexels et Pixabay : pages de licence inaccessibles via notre connexion (403 anti-bot) → signalé « À RE-LIRE au téléchargement », URLs consignées dans le README à venir.
+- **Droit de rétractation (art. L221-3 / L221-18 Code de la consommation)** : Légifrance inaccessible depuis cet environnement (403) ; qualification juridique click & collect renvoyée à « À VALIDER avec avocat/expert-comptable » — non tranchée par nous, conformément au brief.
+- **web_search** : endpoint en échec (401, configuration côté utilisateur) — les vérifications ont été faites par web_fetch sur sources primaires (RDAP officielles) uniquement.
+- Aucun code écrit : le plan attend ta validation ; ces vérifications réduisent le risque n°1 (le nom) avant que tu valides.
