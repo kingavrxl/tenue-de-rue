@@ -162,7 +162,7 @@ foreach ($cat in $categories) {
 # =====================================================
 # 4. Photos produits placeholders (480×600)
 # =====================================================
-$produits = (Get-Content (Join-Path $root 'data\produits.json') -Raw | ConvertFrom-Json)
+$produits = (Get-Content (Join-Path $root 'data\produits.json') -Raw -Encoding UTF8 | ConvertFrom-Json).produits
 foreach ($p in $produits) {
   $cv = New-Bitmap 480 600
   $g = $cv.G

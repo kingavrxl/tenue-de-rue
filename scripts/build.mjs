@@ -27,7 +27,8 @@ const fail = (msg) => { console.error('ERREUR build:', msg); process.exit(1); };
 let BOUTIQUE, PRODUITS;
 try { BOUTIQUE = JSON.parse(read('data/boutique.json')); } catch (e) { fail('data/boutique.json invalide : ' + e.message); }
 try { PRODUITS = JSON.parse(read('data/produits.json')); } catch (e) { fail('data/produits.json invalide : ' + e.message); }
-if (!Array.isArray(PRODUITS)) fail('data/produits.json doit être un tableau');
+if (PRODUITS && Array.isArray(PRODUITS.produits)) PRODUITS = PRODUITS.produits;
+if (!Array.isArray(PRODUITS)) fail('data/produits.json : racine { produits: [...] } attendue');
 const produitsActifs = PRODUITS.filter((p) => p.actif !== false);
 
 const DOMAIN = (BOUTIQUE.domaine_public || '').replace(/\/+$/, '');

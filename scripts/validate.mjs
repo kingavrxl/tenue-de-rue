@@ -20,7 +20,7 @@ console.log('\nValidation du site Tenue de Rue\n==============================')
 
 // ---------- 1. produits.json ----------
 let P;
-try { P = JSON.parse(read('data/produits.json')); ok('data/produits.json : JSON valide'); } catch (e) { err('produits.json invalide : ' + e.message); P = []; }
+try { P = JSON.parse(read('data/produits.json')); if (P && Array.isArray(P.produits)) P = P.produits; ok('data/produits.json : JSON valide'); } catch (e) { err('produits.json invalide : ' + e.message); P = []; }
 const CATS = ['Joggers', 'Baggies', 'Survêtements', 'Bodys', 'Accessoires'];
 const STOCKS = ['en_stock', 'dernieres_tailles', 'rupture'];
 const ids = new Set();

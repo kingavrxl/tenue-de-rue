@@ -57,3 +57,12 @@ Recherche de preuves réelles AVANT validation du plan :
 - Vérifié EN EXÉCUTANT : build OK (10 pages + 11 fiches article) · validation --dev OK · 12/12 pages répondent 200 (404 propre avec statut 404 et page personnalisée) · tous les assets clés 200 · aucune balise `{{TOKEN}}` résiduelle · sitemap/robots corrects.
 - Limites connues : 400 occurrences `[À COMPLÉTER]` bloquantes en mode strict (par design — identités réelles requises avant mise en ligne) · INPI/EUIPO et Qualif C&C à valider · visuels EXEMPLE à remplacer.
 - **Le serveur de prévisualisation (serve.mjs, port 4173) tourne encore dans le terminal** ; arrêté en fin de session si besoin.
+
+## Étape 5 — Tranche /admin (Decap CMS) + migration JSON (2026-11-12)
+
+- Décision d'architecture vérifiée auprès de la doc officielle Decap (collection `files`, formats YAML/JSON — le format montre que la racine doit être un objet) : **data/produits.json enveloppé sous la racine `{"produits": [...]}`** pour que le patron puisse éditer la liste en entier depuis /admin (le widget `list` impose un champ racine nommé). Propagation : build.mjs, validate.mjs, generate-media.ps1 déballent `.produits`. produits.js inchangé (array inline).
+- Vérifié EN EXÉCUTANT : build OK, validation --dev OK après migration (12 articles, 11 actifs).
+- `/admin` servi **en local** (Decap 3.17.3 épinglé, MIT, LICENSE incluse) — aucune dépendance CDN ni npm au runtime ; `admin/decap-cms.js` (4,86 Mo) + chunks, `.map` sources supprimés (51 Mo → 11 Mo sur disque). YAML de configuration vérifié par parseur (backend git-gateway, locale fr, collections boutique+catalogue).
+- Serveur de preview : `/admin/` → 200, `decap-cms.js` → 200 (4 858 826 o), `config.yml` → 200.
+- Nettoyage : `.venv-assets-lib`/`.pip-tmp` pip échoués (permission denied dans l'environnement sandbox) — génération d'images faite en GDI+ natif Windows, ffmpeg statique hors dépôt (workspace `.tooling/`, 64 Mo, jamais commité).
+- Reste à faire pour activer /admin : activer Netlify Identity + Git Gateway, inviter le patron (voir README, section « Modifier le site »). **Non cliqué** : aucun service externe activé — en attente de ton accord.

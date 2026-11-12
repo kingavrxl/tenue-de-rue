@@ -1,0 +1,125 @@
+# ============================================================
+#  Console Decap CMS — Tenue de Rue
+#  Backend : git-gateway (Netlify Identity + Git Gateway)
+#  Le patron enregistre depuis /admin → commit sur main →
+#  Netlify REBUILD + re-valide. Un build invalide = PAS de mise
+#  en ligne (l'ancienne version reste publiée).
+# ============================================================
+backend:
+  name: git-gateway
+  branch: main
+
+locale: fr
+
+# Médias rangés dans assets/img/ à côté des assets générés — les chemins
+# enregistrés restent relatifs et valides pour scripts/validate.mjs.
+media_folder: "assets/img"
+public_folder: "assets/img"
+logo_url: "/assets/img/apple-touch-icon.png"
+
+collections:
+  # ---------- 1. Réglages boutique ----------
+  - name: boutique
+    label: "Réglages boutique"
+    files:
+      - name: reglage
+        label: "Identité, horaires, mentions"
+        file: "data/boutique.json"
+        format: json
+        fields:
+          - { label: "Nom de la boutique", name: nom, widget: string }
+          - { label: "Ville", name: ville, widget: string, hint: "Affichée sur l'accueil et dans le titre du site. Ex. Lyon" }
+          - { label: "Baseline", name: baseline, widget: string, hint: "La petite phrase sous le logo. Ex. La rue en stock." }
+          - { label: "Domaine public (https, sans / final)", name: domaine_public, widget: string, hint: "Ex. https://www.tenue-de-rue.fr — utilisé pour le canonical, le sitemap et les OG." }
+          - { label: "Note interne", name: _commentaire, widget: text, required: false, hint: "Note pour la boutique. Non affichée sur le site." }
+          - label: "Contact & accès"
+            name: contact
+            widget: object
+            fields:
+              - { label: "Téléphone (tel-affiche)", name: telephone_affiche, widget: string, hint: "Affiché tel quel. Ex. 04 78 00 00 00" }
+              - { label: "Téléphone international (lien tel:)", name: telephone_international, widget: string, hint: "Ex. +33478000000 — sans espaces" }
+              - { label: "WhatsApp (wa.me, SANS + ni espaces)", name: whatsapp, widget: string, pattern: ["^[0-9]{10,15}$", "Uniquement les chiffres — ex. 33612345678"], hint: "Le numéro utilisé par wa.me. Ex. 33612345678" }
+              - { label: "Email public", name: email, widget: string }
+              - { label: "Instagram (sans le @)", name: instagram, widget: string }
+              - { label: "Adresse ligne 1", name: adresse_ligne1, widget: string }
+              - { label: "Adresse ligne 2", name: adresse_ligne2, widget: string, required: false }
+              - { label: "Code postal", name: code_postal, widget: string }
+              - { label: "Cachet ville", name: adresse_ville, widget: string }
+              - { label: "Lien Google Maps (lien court officiel)", name: maps_url, widget: string, hint: "Créé depuis Google Maps → Partager → Copier le lien" }
+              - { label: "Lien fiche Google Business Profile", name: google_business_url, widget: string, required: false }
+          - label: "Horaires (7 jours)"
+            name: horaires
+            widget: list
+            summary: "{{jours}} — {{heures}}"
+            fields:
+              - { label: "Jour", name: jours, widget: string }
+              - { label: "Heures ou mention", name: heures, widget: string }
+              - { label: "Fermé ?", name: ferme, widget: boolean, default: false }
+          - { label: "Bandeau d'annonce (drop)", name: annonce_drop, widget: string, hint: "Texte du bandeau en haut du site. Laisse vide pour masquer le bandeau." }
+          - { label: "Stock mis à jour le", name: stock_maj, widget: date, format: "YYYY-MM-DD", hint: "Affiché sous le catalogue. Mets à jour à chaque gros changement de stock." }
+          - { label: "Délai de retrait (heures)", name: delai_retrait_h, widget: number, value_type: int, min: 1, max: 720 }
+          - { label: "Délai de réponse WhatsApp (texte affiché)", name: delai_reponse_whatsapp, widget: string }
+          - label: "Mesure d'audience Umami (facultatif, désactivée si vide)"
+            name: mesure
+            widget: object
+            fields:
+              - { label: "URL du script Umami", name: umami_script_url, widget: string, required: false }
+              - { label: "Site ID Umami", name: umami_site_id, widget: string, required: false }
+          - label: "Mentions légales — éditeur"
+            name: legal
+            widget: object
+            fields:
+              - { label: "Raison sociale / nom", name: editeur_nom, widget: string }
+              - { label: "Statut & capital", name: editeur_statut, widget: string }
+              - { label: "SIRET (14 chiffres)", name: editeur_siret, widget: string, pattern: ["^[0-9 ]{14}$|^[0-9]{14}$", "14 chiffres attendus"] }
+              - { label: "Adresse éditeur", name: editeur_adresse, widget: string }
+              - { label: "TVA intracommunautaire", name: editeur_tva, widget: string, required: false, hint: "Supprime la ligne du site si non applicable (voir mentions-legales.html)" }
+              - { label: "Directeur de la publication", name: directeur_publication, widget: string }
+              - { label: "Hébergeur", name: hebergeur_nom, widget: string }
+              - { label: "Adresse hébergeur", name: hebergeur_adresse, widget: string }
+              - { label: "Site hébergeur", name: hebergeur_site, widget: string }
+              - { label: "Email légal", name: email_legal, widget: string }
+          - label: "Réseaux sociaux"
+            name: social
+            widget: object
+            fields:
+              - { label: "Instagram (URL complète)", name: instagram_url, widget: string, hint: "Ex. https://www.instagram.com/tenue.de.rue/" }
+
+  # ---------- 2. Catalogue ----------
+  - name: catalogue
+    label: "Catalogue"
+    files:
+      - name: produits
+        label: "Articles (data/produits.json)"
+        file: "data/produits.json"
+        format: json
+        fields:
+          - label: "Articles en boutique"
+            name: produits
+            widget: list
+            label_singular: "Article"
+            summary: "{{nom}} — {{categorie}} — {{stock}}"
+            fields:
+              - { label: "ID (slug unique)", name: id, widget: string, hint: "ex. EXEMPLE-jogger-cargo-noir — utilisé dans l'URL de la fiche. Minuscules, chiffres et tirets. Ne jamais le modifier après publication.", pattern: ["^[a-z0-9-]+$", "Slug attendu : minuscules, chiffres et tirets"] }
+              - { label: "Nom affiché", name: nom, widget: string }
+              - { label: "Catégorie", name: categorie, widget: select, options: ["Joggers", "Baggies", "Survêtements", "Bodys", "Accessoires"] }
+              - { label: "Prix (en centimes)", name: prix_cents, widget: number, value_type: int, min: 1, hint: "49,00 € = 4900. Toujours un entier." }
+              - label: "Couleurs"
+                name: couleurs
+                widget: list
+                field: { label: "Couleur", name: couleur, widget: string }
+              - label: "Tailles disponibles (= stock réel)"
+                name: tailles_dispo
+                widget: list
+                field: { label: "Taille", name: taille, widget: string }
+                hint: "Retirer une taille = rupture pour cette taille. Ex. S, M, L, XL ou « TU »."
+              - { label: "Disponibilité", name: stock, widget: select, options: [{ label: "En stock", value: en_stock }, { label: "Dernières tailles", value: dernieres_tailles }, { label: "Rupture", value: rupture }] }
+              - label: "Photos"
+                name: photos
+                widget: list
+                summary: "{{photo}}"
+                field: { label: "Photo", name: photo, widget: image }
+                hint: "Format JPG ~480×600, < 220 Ko (voir README, section « Photos produits »)."
+              - { label: "Description", name: description, widget: text }
+              - { label: "Drop / nouveauté à mettre à la une", name: drop, widget: boolean, default: false }
+              - { label: "Actif (visible sur le site)", name: actif, widget: boolean, default: true, hint: "Décocher pour retirer un article SANS le supprimer (ses photos restent dans le dépôt)." }
