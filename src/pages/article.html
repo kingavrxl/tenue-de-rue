@@ -12,32 +12,32 @@
       <!-- Galerie -->
       <div class="galerie" aria-label="Photos de l'article">
         <div class="galerie__principale">
-          <img id="article-photo-principale" src="assets/img/exemple-jogger-cargo-noir.jpg" alt="Article de la boutique Tenue de Rue" width="640" height="800" decoding="async">
+          <img id="article-photo-principale" src="{{ARTICLE_PHOTO}}" alt="{{ARTICLE_PHOTO_ALT}}" width="{{ARTICLE_PHOTO_W}}" height="{{ARTICLE_PHOTO_H}}" fetchpriority="high" decoding="async">
         </div>
-        <div class="galerie__vignettes" id="article-vignettes" role="group" aria-label="Vignettes photos"></div>
+        <div class="galerie__vignettes" id="article-vignettes" role="group" aria-label="Vignettes photos">{{ARTICLE_VIGNETTES_HTML}}</div>
       </div>
 
       <!-- Infos + CTA -->
       <div class="article-infos">
-        <span class="badge badge--en_stock" id="article-badge"><span class="dot"></span> …</span>
+        <span class="badge {{ARTICLE_BADGE_CLS}}" id="article-badge"><span class="dot" aria-hidden="true"></span> {{ARTICLE_BADGE_LABEL}}</span>
         <h1 id="article-nom" class="u-mt-4">{{ARTICLE_NOM}}</h1>
         <div class="prix-ligne">
-          <p class="prix" id="article-prix">—</p>
+          <p class="prix" id="article-prix">{{ARTICLE_PRIX}}</p>
         </div>
-        <p class="u-text-2" id="article-description">Chargement…</p>
+        <p class="u-text-2" id="article-description">{{ARTICLE_DESCRIPTION}}</p>
 
         <p class="filtre-label u-mt-5" id="label-taille-choix">Taille</p>
-        <div class="tailles-grid" id="article-tailles" role="group" aria-labelledby="label-taille-choix"></div>
+        <div class="tailles-grid" id="article-tailles" role="group" aria-labelledby="label-taille-choix">{{ARTICLE_TAILLES_HTML}}</div>
 
         <div class="stock-ligne">
           <span class="stock-ligne__date">Disponibilité vérifiée en boutique le {{STOCK_MAJ_FR}}. Si la taille part, la boutique t'appelle avec une alternative ou l'annule — pas de surprise sur le pas de la porte.</span>
         </div>
 
-        <a class="btn btn--accent btn--block" id="article-cta-wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.29-1.12a9.87 9.87 0 0 0 5.7 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-2.47.65.66-2.4-.2-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.52 3.68-8.2 8.21-8.2a8.17 8.17 0 0 1 5.8 2.4 8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.27-8.17 8.27z"/></svg>
-          Réserver cette pièce
+        <a class="btn btn--accent btn--block" id="article-cta-wa" href="{{ARTICLE_WA_HREF}}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.95L2.05 22l4.29-1.12a9.87 9.87 0 0 0 5.7 1.8h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-2.47.65.66-2.4-.2-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.52 3.68-8.2 8.21-8.2a8.17 8.17 0 0 1 5.8 2.4 8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.27-8.17 8.27zm4.52-6.13c-.25-.12-1.47-.72-1.69-.8-.23-.08-.4-.13-.57.13-.17.25-.65.8-.8.97-.15.16-.3.18-.55.06-.25-.12-1.04-.38-1.99-1.22a7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.43 1.02 2.6.13.16 1.76 2.69 4.27 3.78.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>
+          <span id="article-cta-wa-label">{{ARTICLE_WA_LABEL}}</span>
         </a>
-        <a class="btn btn--ghost btn--block u-mt-3" id="article-cta-collect" href="click-and-collect.html">Click &amp; Collect — retrait en boutique</a>
+        <a class="btn btn--ghost btn--block u-mt-3" id="article-cta-collect" href="{{ARTICLE_COLLECT_HREF}}"{{ARTICLE_COLLECT_HIDDEN}}>Click &amp; Collect — retrait en boutique</a>
         <p class="stock-ligne__date u-mt-3">Sans paiement en ligne · Retrait sous {{DELAI}} h avec pièce d'identité · Sinon annulation automatique.</p>
 
         <details class="guide-tailles faq-item">

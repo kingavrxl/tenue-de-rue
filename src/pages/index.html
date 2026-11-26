@@ -1,10 +1,11 @@
-<!-- @meta title="Tenue de Rue — Boutique streetwear à [À COMPLÉTER ville] | Joggers, baggies, survêtements" description="Boutique streetwear à [À COMPLÉTER ville] : joggers, baggies, survêtements, bodys. Vraie disponibilité en boutique — réserve en 1 tap via WhatsApp, retrait sous 48 h. Drop chaque mercredi." canonical="/" page="accueil" pagejs="accueil.js" og_title="Tenue de Rue — La rue en stock." og_description="La sélection streetwear en boutique : stock réel, réservation WhatsApp, retrait en boutique sous 48 h." -->
+<!-- @meta title="Tenue de Rue — Boutique streetwear à {{VILLE_H1}} | Joggers, baggies, survêtements" description="Boutique streetwear à {{VILLE_H1}} : joggers, baggies, survêtements, bodys. Vraie disponibilité en boutique — réserve en 1 tap via WhatsApp, retrait sous 48 h. Drop chaque mercredi." canonical="/" page="accueil" pagejs="accueil.js" og_title="Tenue de Rue — La rue en stock." og_description="La sélection streetwear en boutique : stock réel, réservation WhatsApp, retrait en boutique sous 48 h." -->
 {{> head}}
 {{> header}}
 
 <!-- ===== HERO : vidéo muette en boucle, affiche en priorité ===== -->
 <section class="hero" aria-label="Tenue de Rue — boutique streetwear">
-  <video class="hero__media" autoplay muted playsinline loop preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+  <img class="hero__poster" src="assets/img/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" aria-hidden="true">
+  <video class="hero__media" muted playsinline loop preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
     <source src="assets/video/hero.webm" type="video/webm">
     <source src="assets/video/hero.mp4" type="video/mp4">
   </video>
@@ -35,7 +36,7 @@
     </div>
     <div class="produits-grid" id="nouveautes-grid" aria-live="polite"></div>
     <noscript>
-      <p class="hero__note" class="u-mt-4 hero__note">JavaScript est désactivé de ton côté : le catalogue complet est disponible sur <a href="catalogue.html">catalogue.html</a>.</p>
+      <p class="hero__note u-mt-4">JavaScript est désactivé de ton côté : le catalogue complet est disponible sur <a href="catalogue.html">catalogue.html</a>.</p>
     </noscript>
   </div>
 </section>

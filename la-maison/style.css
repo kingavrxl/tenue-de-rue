@@ -1,0 +1,628 @@
+/* ==========================================================================
+   LA MAISON — Feuille de styles éditoriale (Tenue de Rue)
+   Palette imposée :
+     Ivoire dominant : #F6F1E9
+     Noir encre      : #111111
+     Vert profond    : #1F3B33
+     Champagne       : #B89B72 (filets, boutons, détails ; texte foncé #634F32 sur ivoire pour contraste AA)
+   Rythme lent, sans rebond : cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-latin-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-latin-500.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+:root {
+  --ivoire: #F6F1E9;
+  --ivoire-doux: #EFE8DC;
+  --encre: #111111;
+  --encre-doux: #47443F;
+  --vert: #1F3B33;
+  --vert-sombre: #152923;
+  --champagne: #B89B72;
+  --champagne-clair: #D5BE9A;
+  --champagne-texte: #5D4A2E; /* contraste 7.3:1 sur ivoire */
+  --filet: rgba(184, 155, 114, 0.45);
+  --filet-clair: rgba(184, 155, 114, 0.35);
+
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni MT', 'Book Antiqua', Georgia, serif;
+  --sans: 'Jost', 'Futura', 'Inter', system-ui, sans-serif;
+
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+  --duree: 650ms;
+  --container: 1240px;
+  --marge: clamp(18px, 4.5vw, 56px);
+
+  /* Motif textile subtil (trame géométrique champagne en filigrane, jamais en aplat) */
+  --motif-textile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B89B72' stroke-width='0.7' stroke-opacity='0.14'%3E%3Cpath d='M0 32 L32 0 L64 32 L32 64 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M16 16 L48 48 M48 16 L16 48' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- 1. Base & accessibilité ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--ivoire);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--encre); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color 300ms var(--courbe); }
+a:hover { color: var(--vert); }
+
+:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.svg-defs { position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden; }
+
+.skip-link {
+  position: absolute; left: var(--marge); top: -80px; z-index: 200;
+  background: var(--vert); color: var(--ivoire); padding: 12px 20px;
+  text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: top 250ms var(--courbe);
+}
+.skip-link:focus { top: 12px; }
+
+.container { width: min(var(--container), 100% - 2 * var(--marge)); margin-inline: auto; }
+
+/* ---------- 2. Typographie éditoriale ---------- */
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 7vw, 5.4rem); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
+h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+
+.sur-titre {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne-texte);
+  margin-bottom: 12px;
+}
+.sur-titre--clair { color: var(--champagne-clair); }
+
+.prix-fin {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.section-entete-asymetrique {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(32px, 5vw, 60px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--filet);
+}
+.section-chapeau { max-width: 44ch; color: var(--encre-doux); font-size: 0.98rem; }
+@media (min-width: 860px) {
+  .section-entete-asymetrique {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+  }
+}
+
+/* ---------- 3. Boutons champagne & filets ---------- */
+.btn-champagne {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 12px 26px;
+  background: var(--champagne); color: var(--encre);
+  border: 1px solid var(--champagne); border-radius: 2px;
+  font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: background 380ms var(--courbe), color 380ms var(--courbe), border-color 380ms var(--courbe);
+}
+.btn-champagne:hover { background: var(--vert); border-color: var(--vert); color: var(--ivoire); }
+.btn-champagne--large { width: 100%; min-height: 52px; }
+
+.btn-ligne {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 24px;
+  background: transparent; color: var(--encre);
+  border: 1px solid var(--champagne); border-radius: 2px;
+  font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: background 380ms var(--courbe), color 380ms var(--courbe);
+}
+.btn-ligne:hover { background: var(--ivoire-doux); color: var(--encre); }
+.btn-ligne--discret { width: 100%; border-color: var(--filet); color: var(--encre-doux); font-size: 0.76rem; }
+
+.btn-cercle {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--champagne); background: transparent; color: var(--encre);
+  font-size: 1.15rem; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 300ms var(--courbe), color 300ms var(--courbe);
+}
+.btn-cercle:hover { background: var(--vert); border-color: var(--vert); color: var(--ivoire); }
+.btn-cercle:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.lien-discret {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: inherit; font-size: 0.85rem; color: var(--encre);
+  border-bottom: 1px solid var(--champagne);
+  padding-bottom: 2px;
+}
+.lien-discret:hover { color: var(--vert); border-bottom-color: var(--vert); }
+
+/* ---------- 4. En-tête ---------- */
+.maison-header {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(246, 241, 233, 0.96);
+  border-bottom: 1px solid var(--filet);
+}
+.maison-header__inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 68px; padding: 8px 0;
+}
+.maison-marque { text-decoration: none; display: flex; flex-direction: column; min-width: 0; }
+.maison-marque__nom { font-family: var(--serif); font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
+.maison-marque__ville { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.maison-nav { display: none; gap: 26px; }
+.maison-nav a {
+  text-decoration: none; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 6px 0; border-bottom: 1px solid transparent;
+}
+.maison-nav a:hover { border-bottom-color: var(--champagne); color: var(--encre); }
+
+.maison-header__droite { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.statut-maison {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; letter-spacing: 0.06em; color: var(--encre);
+  padding: 6px 12px; border: 1px solid var(--filet); border-radius: 999px;
+  background: var(--ivoire);
+}
+.statut-maison__point { width: 7px; height: 7px; border-radius: 50%; background: var(--champagne-texte); flex: 0 0 7px; }
+.statut-maison[data-ouvert="true"] .statut-maison__point { background: var(--vert); }
+.statut-maison__texte { display: none; }
+@media (min-width: 560px) { .statut-maison__texte { display: inline; } }
+
+.menu-burger {
+  width: 44px; height: 44px; border: 1px solid var(--filet); background: transparent;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer;
+}
+.menu-burger span { width: 18px; height: 1px; background: var(--encre); transition: transform 300ms var(--courbe); }
+
+.nav-mobile {
+  border-top: 1px solid var(--filet); background: var(--ivoire);
+  padding: 16px var(--marge) 24px; display: grid; gap: 10px;
+}
+.nav-mobile a {
+  text-decoration: none; font-family: var(--serif); font-size: 1.25rem;
+  padding: 8px 0; border-bottom: 1px solid var(--filet-clair);
+}
+@media (min-width: 980px) {
+  .maison-nav { display: flex; }
+  .menu-burger, .nav-mobile { display: none !important; }
+}
+
+/* ---------- 5. Ouverture : Le Rideau ---------- */
+.ouverture {
+  position: relative;
+  min-height: calc(100svh - 69px);
+  display: flex; align-items: center;
+  padding: clamp(40px, 7vw, 84px) 0;
+  background-color: var(--ivoire);
+  background-image: var(--motif-textile);
+  border-bottom: 1px solid var(--filet);
+  overflow: hidden;
+}
+.ouverture__scene {
+  display: grid; gap: clamp(28px, 5vw, 64px); align-items: center;
+}
+@media (min-width: 860px) {
+  .ouverture__scene { grid-template-columns: 1.15fr 0.85fr; }
+}
+.ouverture__titre em { display: block; font-size: clamp(1.35rem, 3vw, 2.2rem); margin-top: 14px; color: var(--vert); }
+.ouverture__intro { margin-top: 22px; max-width: 46ch; color: var(--encre-doux); }
+.ouverture__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+.ouverture__piece-une { max-width: 400px; width: 100%; justify-self: center; }
+.ouverture__cadre {
+  border: 1px solid var(--champagne); padding: 12px; background: var(--ivoire);
+}
+.ouverture__cadre img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ouverture__legende {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--filet); font-size: 0.88rem;
+}
+.ouverture__legende .num { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne-texte); }
+
+/* Le Rideau (lin / soie ondulant) */
+.rideau {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: auto;
+  transition: opacity 700ms var(--courbe), visibility 700ms var(--courbe);
+}
+.rideau__panneau {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background:
+    repeating-linear-gradient(90deg, rgba(184, 155, 114, 0.12) 0 18px, rgba(246, 241, 233, 0.96) 18px 46px, rgba(226, 217, 200, 0.55) 46px 64px),
+    var(--ivoire);
+  border-bottom: 1px solid var(--champagne);
+  transition: transform 950ms var(--courbe);
+}
+.rideau__panneau--gauche { left: 0; border-right: 1px solid var(--champagne); animation: rideau-souffle-g 7s ease-in-out infinite alternate; }
+.rideau__panneau--droite { right: 0; border-left: 1px solid var(--champagne); animation: rideau-souffle-d 7s ease-in-out infinite alternate; }
+
+@keyframes rideau-souffle-g {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(6px, 0, 0); }
+}
+@keyframes rideau-souffle-d {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-6px, 0, 0); }
+}
+
+.rideau__voile {
+  position: relative; z-index: 2; max-width: 440px; width: calc(100% - 36px);
+  padding: clamp(26px, 5vw, 44px); text-align: center;
+  background: rgba(246, 241, 233, 0.95); border: 1px solid var(--champagne);
+  transition: opacity 480ms var(--courbe), transform 580ms var(--courbe);
+}
+.rideau__monogramme {
+  display: inline-flex; width: 50px; height: 50px; align-items: center; justify-content: center;
+  border: 1px solid var(--champagne); font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+.rideau__etat { font-family: var(--serif); font-size: 1.55rem; margin-bottom: 10px; }
+.rideau__message { font-size: 0.92rem; color: var(--encre-doux); margin-bottom: 24px; }
+
+/* État mi-clos (hors horaires) : le rideau laisse entrevoir le salon sur les bords */
+.rideau[data-etat="mi-clos"] .rideau__panneau--gauche { transform: translateX(-38%); animation: none; }
+.rideau[data-etat="mi-clos"] .rideau__panneau--droite { transform: translateX(38%); animation: none; }
+
+/* État ouvert : le rideau s'écarte totalement */
+.rideau[data-etat="ouvert"] { pointer-events: none; visibility: hidden; }
+.rideau[data-etat="ouvert"] .rideau__panneau--gauche { transform: translateX(-104%); animation: none; }
+.rideau[data-etat="ouvert"] .rideau__panneau--droite { transform: translateX(104%); animation: none; }
+.rideau[data-etat="ouvert"] .rideau__voile { opacity: 0; transform: translateY(-16px); }
+
+/* ---------- 6. Le Défilé Horizontal ---------- */
+.defile-section {
+  --podium-bg: var(--ivoire);
+  padding: clamp(56px, 8vw, 96px) 0;
+  background-color: var(--podium-bg);
+  transition: background-color 800ms var(--courbe), color 600ms var(--courbe);
+  border-bottom: 1px solid var(--filet);
+}
+.defile-section[data-theme="sombre"] { color: var(--ivoire); }
+.defile-section[data-theme="sombre"] .sur-titre { color: var(--champagne-clair); }
+.defile-section[data-theme="sombre"] .btn-cercle { color: var(--ivoire); }
+.defile-section[data-theme="sombre"] .look-matiere,
+.defile-section[data-theme="sombre"] .look-tailles { color: #E2DACB; }
+.defile-section[data-theme="sombre"] .btn-ligne,
+.defile-section[data-theme="sombre"] .lien-discret { color: var(--ivoire); }
+.defile-section[data-theme="sombre"] .btn-ligne:hover { background: rgba(246, 241, 233, 0.12); color: var(--ivoire); }
+
+.defile-entete {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+.defile-controles { display: flex; align-items: center; gap: 12px; }
+.defile-compteur { font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0.08em; margin-right: 6px; }
+
+.defile-piste {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  gap: 0;
+  outline: none;
+}
+.defile-piste::-webkit-scrollbar { display: none; }
+
+.look-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  scroll-snap-align: start;
+  padding-inline: var(--marge);
+}
+.look-grille {
+  max-width: var(--container); margin-inline: auto;
+  display: grid; gap: clamp(24px, 4.5vw, 56px); align-items: center;
+  min-height: min(74svh, 680px);
+}
+@media (min-width: 860px) {
+  .look-grille { grid-template-columns: 0.95fr 1.05fr; }
+}
+
+/* Toucher du tissu intégré dans chaque look du défilé */
+.look-visuel {
+  position: relative; max-width: 460px; width: 100%; justify-self: center;
+  border: 1px solid var(--champagne); padding: 12px; background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  transition: transform 600ms var(--courbe);
+}
+.look-cadre {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  will-change: transform;
+}
+.look-img, .look-macro {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: opacity 650ms var(--courbe), transform 900ms var(--courbe);
+}
+.look-macro { opacity: 0; transform: scale(1.04); }
+.look-visuel.est-touche .look-macro { opacity: 1; transform: scale(1); filter: url(#tissu-brise); }
+.look-visuel.est-touche .look-img { opacity: 0.15; filter: url(#tissu-brise); }
+
+.look-touche-btn {
+  position: relative; z-index: 2; width: 100%; margin-top: 10px;
+  min-height: 40px; padding: 8px 12px;
+  background: transparent; border: 1px solid var(--filet);
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: inherit; cursor: pointer;
+}
+.look-touche-btn[aria-pressed="true"] { background: var(--champagne); color: var(--encre); border-color: var(--champagne); }
+
+.look-legende { max-width: 48ch; }
+.look-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.look-numero { font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne-texte); }
+.defile-section[data-theme="sombre"] .look-numero { color: var(--champagne-clair); }
+
+.look-dispo {
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 10px; border: 1px solid var(--champagne);
+}
+.look-prix { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 14px 0 18px; }
+
+.fiche-matiere {
+  border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet);
+  padding: 14px 0; margin: 18px 0; display: grid; gap: 6px; font-size: 0.9rem;
+}
+.fiche-matiere div { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.fiche-matiere dt { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.78; }
+.fiche-matiere dd { font-weight: 500; }
+
+.look-tailles { font-size: 0.88rem; color: var(--encre-doux); margin-bottom: 20px; }
+.look-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ---------- 7. Section Le Toucher du Tissu ---------- */
+.matieres-section {
+  padding: clamp(56px, 8vw, 96px) 0;
+  background-color: var(--ivoire);
+  background-image: var(--motif-textile);
+  border-bottom: 1px solid var(--filet);
+}
+.matieres-grille {
+  display: grid; gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 660px) { .matieres-grille { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1060px) { .matieres-grille { grid-template-columns: repeat(4, 1fr); } }
+
+.matiere-carte {
+  border: 1px solid var(--filet); background: var(--ivoire); padding: 14px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.matiere-carte__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--filet-clair); }
+.matiere-carte__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 600ms var(--courbe); }
+.matiere-carte__macro { opacity: 0; }
+.matiere-carte.est-touche .matiere-carte__macro { opacity: 1; filter: url(#tissu-brise); }
+.matiere-carte__sensation {
+  display: inline-block; width: max-content; font-size: 0.7rem; letter-spacing: 0.14em;
+  text-transform: uppercase; padding: 3px 9px; border: 1px solid var(--champagne); color: var(--champagne-texte);
+}
+.matiere-carte__details { font-size: 0.86rem; color: var(--encre-doux); }
+
+/* ---------- 8. Le Salon d'Essayage ---------- */
+.salon-section {
+  padding: clamp(56px, 8vw, 96px) 0;
+  background: var(--ivoire-doux);
+  border-bottom: 1px solid var(--filet);
+}
+.salon-grille { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 980px) {
+  .salon-grille { grid-template-columns: 1.05fr 0.9fr 1fr; gap: 32px; }
+}
+
+.salon-groupe { margin-bottom: 22px; }
+.salon-groupe__titre {
+  font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--champagne-texte); border-bottom: 1px solid var(--filet);
+  padding-bottom: 6px; margin-bottom: 10px;
+}
+.salon-pieces { display: grid; gap: 8px; }
+.piece-carte {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 10px 12px; text-align: left;
+  background: var(--ivoire); border: 1px solid var(--filet);
+  cursor: pointer; font-family: var(--sans); color: var(--encre);
+  transition: border-color 280ms var(--courbe), background 280ms var(--courbe);
+}
+.piece-carte:hover { border-color: var(--champagne); }
+.piece-carte[aria-pressed="true"] { background: var(--vert); color: var(--ivoire); border-color: var(--vert); }
+.piece-carte__info { display: flex; flex-direction: column; min-width: 0; }
+.piece-carte__nom { font-size: 0.9rem; font-weight: 500; }
+.piece-carte__meta { font-size: 0.75rem; opacity: 0.78; }
+.piece-carte__prix { font-family: var(--serif); font-size: 0.98rem; flex-shrink: 0; }
+.piece-carte:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.salon-cabine { position: sticky; top: 92px; }
+.silhouette-zone {
+  background: var(--ivoire); border: 1px solid var(--champagne);
+  padding: 24px 16px 18px; text-align: center;
+  transition: border-color 300ms var(--courbe), background 300ms var(--courbe);
+}
+.silhouette-zone.est-survole { background: #EAE2D3; border-color: var(--vert); }
+.silhouette-svg { width: 100%; max-width: 260px; height: auto; margin-inline: auto; display: block; }
+.silhouette-indice { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--encre-doux); margin-top: 10px; }
+
+.salon-carnet { background: var(--ivoire); border: 1px solid var(--champagne); padding: 24px; }
+.salon-carnet__titre { margin-bottom: 18px; }
+.salon-slots { display: grid; gap: 14px; }
+.salon-slot {
+  border-bottom: 1px solid var(--filet-clair); padding-bottom: 12px;
+  display: grid; gap: 8px;
+}
+.salon-slot__entete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.salon-slot__type { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne-texte); }
+.salon-slot__nom { font-weight: 500; font-size: 0.94rem; }
+.salon-slot__controles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.salon-slot select {
+  min-height: 38px; padding: 4px 8px; border: 1px solid var(--filet);
+  background: var(--ivoire); color: var(--encre); font-family: var(--sans); font-size: 0.84rem;
+}
+
+.salon-total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 18px 0; font-size: 0.9rem;
+}
+.salon-total strong { font-size: 1.65rem; }
+.salon-carnet .btn-champagne { margin-bottom: 10px; }
+.salon-note { margin-top: 12px; font-size: 0.8rem; color: var(--encre-doux); overflow-wrap: anywhere; }
+
+/* ---------- 9. Cabinets de curiosités ---------- */
+.cabinets-section {
+  padding: clamp(56px, 8vw, 96px) 0;
+  background: var(--ivoire);
+  border-bottom: 1px solid var(--filet);
+}
+.cabinets-grille { display: grid; gap: 22px; }
+@media (min-width: 820px) { .cabinets-grille { grid-template-columns: repeat(3, 1fr); } }
+
+.tiroir-carte { border: 1px solid var(--champagne); background: var(--ivoire); }
+.tiroir-poignee {
+  width: 100%; padding: 20px; background: var(--ivoire); border: none; color: var(--encre);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  text-align: left; cursor: pointer;
+  transition: background 400ms var(--courbe);
+}
+.tiroir-poignee:hover { background: var(--ivoire-doux); }
+.tiroir-poignee__titre { font-family: var(--serif); font-size: 1.3rem; display: block; }
+.tiroir-poignee__sous { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne-texte); }
+.tiroir-poignee__bouton {
+  width: 28px; height: 28px; border: 1px solid var(--champagne); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: transform 400ms var(--courbe);
+}
+.tiroir-poignee[aria-expanded="true"] .tiroir-poignee__bouton { transform: rotate(45deg); }
+
+.tiroir-plateau {
+  padding: 20px; color: var(--ivoire);
+  border-top: 1px solid var(--champagne);
+  transition: opacity 450ms var(--courbe);
+}
+/* Couleurs de velours / papier précieux par tiroir */
+.tiroir-plateau[data-ambiance="velours-vert"] { background: var(--vert); }
+.tiroir-plateau[data-ambiance="papier-encre"] { background: #23201E; }
+.tiroir-plateau[data-ambiance="velours-bronze"] { background: #2E261E; }
+
+.tiroir-plateau__img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border: 1px solid var(--champagne); margin-bottom: 14px;
+}
+.tiroir-plateau__desc { font-size: 0.9rem; color: #EAE2D3; margin: 10px 0 14px; }
+.tiroir-plateau__actions { display: grid; gap: 8px; }
+.tiroir-plateau .btn-ligne { color: var(--ivoire); border-color: var(--champagne); }
+.tiroir-plateau .btn-ligne:hover { background: rgba(246, 241, 233, 0.12); }
+.tiroir-plateau .lien-discret { color: var(--ivoire); }
+.tiroir-plateau .lien-discret:hover { color: var(--champagne-clair); border-bottom-color: var(--champagne-clair); }
+
+/* ---------- 10. L'Atelier sur mesure ---------- */
+.atelier-section {
+  padding: clamp(64px, 9vw, 112px) 0;
+  background-color: var(--vert);
+  background-image: var(--motif-textile);
+  color: var(--ivoire);
+}
+.atelier-entete { display: grid; gap: 20px; margin-bottom: 44px; padding-bottom: 24px; border-bottom: 1px solid rgba(184, 155, 114, 0.35); }
+@media (min-width: 860px) { .atelier-entete { grid-template-columns: 1.1fr 0.9fr; align-items: end; } }
+.atelier-intro { color: #E8E1D3; max-width: 44ch; }
+
+.atelier-etapes { list-style: none; display: grid; gap: 24px; margin-bottom: 42px; }
+@media (min-width: 820px) { .atelier-etapes { grid-template-columns: repeat(3, 1fr); } }
+.atelier-etape {
+  border: 1px solid rgba(184, 155, 114, 0.45);
+  background: rgba(17, 17, 17, 0.16);
+  padding: 26px 22px;
+}
+.atelier-etape__num { font-family: var(--serif); font-size: 1.5rem; color: var(--champagne-clair); display: block; margin-bottom: 12px; }
+.atelier-etape__illus { width: 80px; height: 64px; margin-bottom: 14px; }
+.atelier-etape h3 { margin-bottom: 8px; }
+.atelier-etape p { font-size: 0.92rem; color: #E2DACB; }
+
+.atelier-cta { max-width: 360px; margin-inline: auto; text-align: center; }
+.atelier-note { margin-top: 10px; font-size: 0.8rem; color: var(--champagne-clair); }
+
+/* ---------- 11. Pied de page & Infos pratiques ---------- */
+.maison-footer {
+  padding: clamp(56px, 7vw, 88px) 0 36px;
+  background: var(--ivoire);
+  border-top: 1px solid var(--champagne);
+}
+.footer-grille { display: grid; gap: 32px; }
+@media (min-width: 860px) { .footer-grille { grid-template-columns: 1.2fr 1fr 1fr 1fr; } }
+
+.footer-marque { font-family: var(--serif); font-size: 1.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.footer-slogan { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--vert); margin-top: 6px; }
+.footer-statut { margin-top: 14px; font-size: 0.85rem; color: var(--encre-doux); }
+
+.footer-liste, .horaires-liste { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
+.footer-liste li { overflow-wrap: anywhere; }
+.horaires-liste li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--filet-clair); padding-bottom: 5px; }
+.horaires-liste li.est-aujourdhui { font-weight: 600; color: var(--vert); }
+.footer-tailles-lien { margin-top: 14px; }
+
+.footer-bas {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--filet);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  font-size: 0.78rem; color: var(--encre-doux);
+}
+
+/* ---------- 12. Modale Guide des tailles ---------- */
+.modale-tailles {
+  margin: auto; border: 1px solid var(--champagne); background: var(--ivoire); color: var(--encre);
+  width: min(740px, calc(100vw - 24px)); max-height: 88svh; padding: 0;
+}
+.modale-tailles::backdrop { background: rgba(17, 17, 17, 0.55); backdrop-filter: blur(4px); }
+.modale-tailles__carte { padding: clamp(20px, 4vw, 36px); overflow-y: auto; max-height: 88svh; }
+.modale-tailles__entete { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 14px; }
+.modale-tailles__note { font-size: 0.9rem; color: var(--encre-doux); margin-bottom: 20px; }
+.modale-tailles h3 { margin: 20px 0 10px; font-size: 1.2rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--filet); }
+.table-tailles { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 0.86rem; }
+.table-tailles th, .table-tailles td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--filet-clair); }
+.table-tailles th { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne-texte); background: var(--ivoire-doux); }
+.modale-tailles__tu { margin-top: 18px; font-size: 0.86rem; color: var(--encre-doux); }
+
+/* ---------- 13. Accessibilité : préférences d'animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rideau__panneau { animation: none !important; }
+  .look-visuel.est-touche .look-macro,
+  .look-visuel.est-touche .look-img,
+  .matiere-carte.est-touche .matiere-carte__macro { filter: none !important; }
+}

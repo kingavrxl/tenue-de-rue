@@ -28,7 +28,7 @@ window.TDR = (function () {
     const photo = (p.photos && p.photos[0]) ? echapper(p.photos[0]) : 'assets/img/og-tenue-de-rue.jpg';
     const indispo = p.stock === 'rupture';
     return (
-      '<a class="produit-card' + (indispo ? ' produit-card--rupture' : '') + '" href="' + articleUrl(p) + '" aria-label="' + echapper(p.nom) + ' — ' + eur(p.prix_cents) + '">' +
+      '<a class="produit-card' + (indispo ? ' produit-card--rupture' : '') + '" href="' + articleUrl(p) + '">' +
         '<span class="produit-card__media"><img src="' + photo + '" alt="' + echapper(p.nom) + '" width="480" height="600" loading="lazy" decoding="async"></span>' +
         '<span class="produit-card__body">' +
           badgeHTML(p.stock) +
@@ -45,7 +45,7 @@ window.TDR = (function () {
     return fetch('data/produits.json').then((r) => {
       if (!r.ok) throw new Error('produits.json HTTP ' + r.status);
       return r.json();
-    });
+    }).then((d) => Array.isArray(d) ? d : (d && Array.isArray(d.produits) ? d.produits : []));
   };
 
   return { eur, STOCK, badgeHTML, carteHTML, chargerProduits, echapper, articleUrl };
@@ -90,9 +90,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Vidéo hero : prefers-reduced-motion => poster, on retire la vidéo ---------- */
+  /* ---------- Vidéo hero : chargée après le poster, coupée si prefers-reduced-motion ---------- */
   const video = document.querySelector('.hero__media');
-  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.remove(); // le poster reste affiché (image statique)
+  const poster = document.querySelector('.hero__poster');
+  if (video) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.pause();
+      video.hidden = true;
+      if (poster) poster.hidden = false;
+    } else {
+      const lancerVideo = () => {
+        video.preload = 'auto';
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+      const differe = () => setTimeout(lancerVideo, 1200);
+      if (document.readyState === 'complete') differe();
+      else window.addEventListener('load', differe, { once: true });
+    }
   }
 });

@@ -23,35 +23,34 @@ photos optimisées, mise à jour 100 % pilotée par le patron (sans savoir coder
 ```bash
 git clone <url-du-dépôt> tenue-de-rue
 cd tenue-de-rue
-npm run serve          # → http://localhost:4173
+npm run serve          # compile dans _dist/ puis sert → http://localhost:4173
 ```
 
-Aucune installation de dépendance n'est nécessaire (`node_modules/` n'est utilisé par aucune
-commande). Les pages sont générées dans la racine du dépôt à partir de `src/pages/*.html`.
+Aucune installation de dépendance n'est nécessaire au runtime (`node_modules/` contient uniquement les outils d'audit dev : Lighthouse, axe-core, puppeteer-core). Les pages sont générées dans `_dist/` à partir de `src/pages/*.html` et des données `/data`.
 
 ## 3. Structure du dépôt
 
 ```
-├── index.html, catalogue.html, … (fichiers générés — ne pas éditer à la main)
+├── _dist/                 (généré par npm run build — ignoré par Git, publié par Netlify)
 ├── src/
 │   ├── partials/          (head, header, footer — gabarits communs)
 │   └── pages/             (sources des pages — c'est ICI qu'on modifie les textes)
 ├── admin/                 (console /admin — Decap CMS embarqué, LICENSE MIT incluse)
 ├── assets/
-│   ├── css/  js/  fonts/  img/  video/    (25 assets optimisés)
+│   ├── css/  js/  fonts/  img/  video/    (design system, JS modulaire, polices, médias)
 │   ├── fonts/             Anton + Inter en .woff2 (OFL — licences incluses)
 │   └── img/  video/       Visuels EXEMPLE (à remplacer), hero.mp4 + hero.webm (muets, 10 s)
 ├── data/
 │   ├── boutique.json      ★ Fichier maître de la boutique (nom, adresse, horaires, SIRET…)
 │   └── produits.json      ★ Catalogue (prix en centimes, tailles disponibles = stock réel)
 ├── scripts/
-│   ├── build.mjs          Génère les pages depuis src/ + data/ (déterministe, zéro dépendance)
-│   ├── validate.mjs       Validation stricte : JSON, slugs, liens, fraîcheur, [À COMPLÉTER]
-│   ├── serve.mjs          Preview statique local (port 4173)
+│   ├── build.mjs          Génère le site statique dans _dist/ (déterministe, zéro dépendance)
+│   ├── validate.mjs       Validation stricte sur _dist/ : JSON, slugs, liens, fraîcheur, [À COMPLÉTER]
+│   ├── serve.mjs          Preview statique local de _dist/ (port 4173)
 │   ├── generate-media.ps1 Regénère les visuels EXEMPLE (voir § 9)
 │   └── generate-video.ps1 Regénère la vidéo hero (voir § 9)
 ├── AUDIT.md               Journal complet des audits menés (à jour)
-├── netlify.toml           Configuration Netlify : build + en-têtes de sécurité (CSP)
+├── netlify.toml           Configuration Netlify : build + publish = "_dist" + en-têtes (CSP)
 └── package.json           Scripts npm
 ```
 
@@ -64,7 +63,7 @@ répercute les changements partout (pages, horaires du footer, filtres du catalo
 1. **Créer un compte Netlify sous l'adresse du patron** (jamais sous celle d'un tiers).
 2. `New site from Git` → connecter le dépôt GitHub/GitLab → Netlify lit `netlify.toml` :
    - Build command : `node scripts/build.mjs && node scripts/validate.mjs`
-   - Publish directory : `.`
+   - Publish directory : `_dist`
    - **Si la validation échoue, Netlify ne publie PAS** et l'ancienne version reste en ligne. C'est voulu.
 3. **HTTPS** : automatique pour les domaines `*.netlify.app` ; pour un domaine déjà possédé :
    `Domain management` → ajouter le domaine → pointer les DNS (racine : `A` vers l'IP fournie par
@@ -115,8 +114,7 @@ le JPG. Il atterrit dans `assets/img/`. **Format imposé par les performances : 
 
 ## 6. Fichiers à compléter AVANT la mise en ligne (par le patron)
 
-Remplir chaque champ `[À COMPLÉTER …]` dans `data/boutique.json` **et** dans les 3 pages légales
-(`src/pages/mentions-legales.html`, `politique-confidentialite.html`, `politique-echanges.html`) :
+Remplir chaque champ `[À COMPLÉTER …]` dans `data/boutique.json` (à la main ou via `/admin` → Réglages boutique ; les pages `mentions-legales.html` et `politique-confidentialite.html` sont automatiquement alimentées par ce fichier), et faire relire les 3 pages légales (`src/pages/mentions-legales.html`, `politique-confidentialite.html`, `politique-echanges.html`) :
 
 - [ ] Nom légal (raison sociale / EI), statut, **SIRET (14 chiffres)**, TVA intra si applicable ;
 - [ ] Nom et adresse de l'éditeur, directeur de la publication, e-mail légal ;
@@ -241,8 +239,8 @@ installez-le de votre côté si vous devez réencoder (`npm pack @ffmpeg-install
   politique-echanges.html à valider par un professionnel (§ 6-7 du brief).
 - **Branding** : « TENUE DE RUE » recommandée par l'audit (domaines tenue-de-rue.fr/.com libres au
   2026-11-12 via RDAP) mais **INPI/EUIPO non vérifiés par ce chantier** — vérifications à la charge du patron.
-- **Mesure d'audience** : Umami (self-host ou cloud) non branché ; bloc prêt dans `boutique.json`.
-- **Lighthouse** : non exécuté à date (voir AUDIT.md) — objectif du brief (≥ 90 mobile) à mesurer avant livraison finale.
+- **Mesure d'audience** : stub `assets/js/analytics.js` prêt et inclus ; rien n'est chargé tant que `mesure.umami_script_url` et `mesure.umami_site_id` restent vides dans `boutique.json`. Si Umami est hébergé sur un domaine externe, autoriser ce domaine dans `script-src` / `connect-src` de `netlify.toml`.
+- **Lighthouse (mobile, aperçu local)** : exécuté le 2026-11-26 sur les 4 pages clés (`index.html` : Perf 91 / A11y 100 / BP 100 / SEO 100 ; `catalogue.html` : 98/100/100/100 ; `article-EXEMPLE-jogger-cargo-noir.html` : 99/100/100/100 ; `click-and-collect.html` : 98/100/100/100) + `axe-core` 0 violation sur l'ensemble des 12 gabarits. À re-mesurer en prod après remplacement des visuels réels.
 - **Netlify Forms** (click & collect) : flux non prouvé en production — seul test réalisable après
   déploiement réel sous le compte du patron.
 - **Stocks** : aucune synchronisation taille↔rupture automatisée en dehors de `tailles_dispo` —

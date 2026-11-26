@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const description = document.getElementById('article-description');
   const taillesBox = document.getElementById('article-tailles');
   const ctaWa = document.getElementById('article-cta-wa');
+  const ctaWaLabel = document.getElementById('article-cta-wa-label');
   const ctaCollect = document.getElementById('article-cta-collect');
 
   window.TDR.chargerProduits().then((produits) => {
@@ -33,14 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ---- Texte ---- */
     nom.textContent = p.nom;
-    document.title = p.nom + ' — Tenue de Rue';
+    document.title = p.nom + ' — ' + (window.BOUTIQUE && window.BOUTIQUE.nom ? window.BOUTIQUE.nom : 'Tenue de Rue');
     prix.textContent = window.TDR.eur(p.prix_cents);
     description.textContent = p.description || '';
 
-    /* ---- Galerie ---- */
+    /* ---- Galerie (remplace le pré-rendu statique par la version interactive) ---- */
     const photos = (p.photos && p.photos.length) ? p.photos : ['assets/img/og-tenue-de-rue.jpg'];
     imgPrincipale.src = photos[0];
     imgPrincipale.alt = p.nom;
+    vignettes.innerHTML = '';
     photos.forEach((photo, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -60,19 +62,32 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---- Tailles : seul le stock réel est proposé ---- */
     const UNIVERSE = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'TU'];
     const taillesDispo = UNIVERSE.filter((t) => (p.tailles_dispo || []).includes(t));
+    const dispo = p.stock !== 'rupture';
     let tailleChoisie = null;
 
     const majCtas = () => {
+      const waNum = (window.BOUTIQUE && window.BOUTIQUE.contact) ? window.BOUTIQUE.contact.whatsapp : '';
+      if (!dispo) {
+        const msgRupture = 'Bonjour ! Pouvez-vous me prévenir du retour de : ' + p.nom + ' — vu sur votre site.';
+        ctaWa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msgRupture);
+        if (ctaWaLabel) ctaWaLabel.textContent = 'Être prévenu·e du retour';
+        if (ctaCollect) ctaCollect.hidden = true;
+        return;
+      }
       const suffixe = tailleChoisie ? ' taille ' + tailleChoisie : '';
       const msg = 'Bonjour ! Je veux réserver : ' + p.nom + suffixe + ' — vu sur votre site.';
-      ctaWa.href = 'https://wa.me/' + (window.BOUTIQUE ? window.BOUTIQUE.whatsapp : '') + '?text=' + encodeURIComponent(msg);
-      ctaCollect.href = 'click-and-collect.html?article=' + encodeURIComponent(p.id) + (tailleChoisie ? '&taille=' + encodeURIComponent(tailleChoisie) : '');
+      ctaWa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg);
+      if (ctaWaLabel) ctaWaLabel.textContent = 'Réserver cette pièce';
+      if (ctaCollect) {
+        ctaCollect.hidden = false;
+        ctaCollect.href = 'click-and-collect.html?article=' + encodeURIComponent(p.id) + (tailleChoisie ? '&taille=' + encodeURIComponent(tailleChoisie) : '');
+      }
     };
 
+    taillesBox.innerHTML = '';
     taillesDispo.forEach((taille) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      const dispo = p.stock !== 'rupture';
       btn.className = 'taille-btn' + (dispo ? '' : ' taille-btn--indispo');
       btn.textContent = taille;
       if (!dispo) {

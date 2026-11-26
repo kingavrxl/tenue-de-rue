@@ -26,7 +26,7 @@
     { "jours": "Jeudi", "heures": "11h00 – 19h30", "ferme": false },
     { "jours": "Vendredi", "heures": "11h00 – 20h00", "ferme": false },
     { "jours": "Samedi", "heures": "10h00 – 19h00", "ferme": false },
-    { "jours": "Dimanche", "heures": "Fermé", "ferme": false }
+    { "jours": "Dimanche", "heures": "Fermé", "ferme": true }
   ],
 
   "annonce_drop": "Drop chaque mercredi — nouvelles pièces, stock limité en boutique",
@@ -43,6 +43,8 @@
     "editeur_nom": "[À COMPLÉTER — raison sociale ou nom du patron]",
     "editeur_statut": "[À COMPLÉTER — ex. SASU au capital de… / Entreprise individuelle]",
     "editeur_siret": "[À COMPLÉTER — 14 chiffres]",
+    "editeur_rcs": "[À COMPLÉTER — RCS ville + numéro, ou « Non immatriculée »]",
+    "editeur_ape": "[À COMPLÉTER — code APE/NAF, ex. 47.71Z]",
     "editeur_adresse": "[À COMPLÉTER — adresse de l'éditeur si différente de la boutique]",
     "editeur_tva": "[À COMPLÉTER — TVA intracommunautaire si applicable, sinon supprimer la ligne]",
     "directeur_publication": "[À COMPLÉTER — nom du directeur de la publication]",

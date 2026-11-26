@@ -66,3 +66,44 @@ Recherche de preuves réelles AVANT validation du plan :
 - Serveur de preview : `/admin/` → 200, `decap-cms.js` → 200 (4 858 826 o), `config.yml` → 200.
 - Nettoyage : `.venv-assets-lib`/`.pip-tmp` pip échoués (permission denied dans l'environnement sandbox) — génération d'images faite en GDI+ natif Windows, ffmpeg statique hors dépôt (workspace `.tooling/`, 64 Mo, jamais commité).
 - Reste à faire pour activer /admin : activer Netlify Identity + Git Gateway, inviter le patron (voir README, section « Modifier le site »). **Non cliqué** : aucun service externe activé — en attente de ton accord.
+
+## Étape 6 — Finalisation build `_dist/`, correctifs critiques & audit E2E / accessibilité / Lighthouse (2026-11-26)
+
+**Contexte de reprise** : un chantier intermédiaire non commité (2026-11-13 / 2026-11-15) avait commencé la migration de la sortie vers `_dist/` (`netlify.toml`, `scripts/build.mjs`) en laissant le générateur cassé et les anciens fichiers générés à la racine.
+
+### Correctifs majeurs appliqués
+- **Pipeline `_dist/` complet et déterministe** :
+  - `scripts/build.mjs` réécrit et réparé : nettoyage de `_dist/`, échappement HTML/attributs restauré (`escAttr`/`escHtml`), suppression du commentaire `@meta` en tête de sortie pour garantir `<!DOCTYPE html>` en ligne 1, pré-rendu SSR complet (cartes catalogue triées ruptures en fin, nouveautés `drop`, compteurs catégories, fiches articles complètes y compris état `rupture`), dimensions réelles JPEG/PNG lues depuis les fichiers pour `width`/`height` et `og:image:*`, schémas JSON-LD complets (`ClothingStore` + `[Product, ClothingStore]`), exclusion de `404.html`/`article.html`/`noindex` du `sitemap.xml`, copie des assets statiques et de `/admin` vers `_dist/`.
+  - `scripts/validate.mjs` et `scripts/serve.mjs` alignés sur `_dist/` (vérification `<!DOCTYPE html>`, balises `poster=`, absence de `@meta` et de `{{TOKEN}}`, exclusion `noindex` du sitemap, `POST` bloqué en `405` sur preview statique locale, redirection `/admin` → `/admin/`).
+  - `.gitignore` complété avec `_dist/`, `package.json` (`serve` exécute `build.mjs && serve.mjs`), anciens fichiers générés supprimés de la racine.
+- **Bugs JavaScript & formulaires corrigés** :
+  - `assets/js/catalogue.js` : bug critique `'use strict'` corrigé (`ReferenceError: rendre is not defined` lors du clic sur les puces catégorie/taille/couleur) via callback `onChange` passé à `fabriqueChips` ; repli téléphone corrigé (`window.BOUTIQUE.contact.telephone_affiche`).
+  - `assets/js/main.js` : `chargerProduits()` déballe désormais `{ produits: [...] }` en fallback `fetch`, et la vidéo hero diffère son chargement après `load` (coupée sous `prefers-reduced-motion`).
+  - `assets/js/article.js` : nettoie les conteneurs pré-rendus avant hydratation, lit `window.BOUTIQUE.contact.whatsapp`, masque `Click & Collect` et bascule le CTA WhatsApp en alerte réassort quand `stock === 'rupture'`.
+  - `assets/js/forms.js` : activation de `form.noValidate = true` côté JS pour déclencher les messages `.champ--invalide`, effacement des erreurs en direct sur saisie, hydratation dynamique des `#cc-taille` selon l'article sélectionné.
+  - `assets/js/analytics.js` : stub Umami sans cookies ajouté et branché dans `head.html` (inactif tant que `mesure` est vide dans `boutique.json`).
+- **Source unique & CMS `/admin`** :
+  - `mentions-legales.html` et `politique-confidentialite.html` reliés aux champs `legal.*` de `data/boutique.json` (plus de champs figés ; mention `[À COMPLÉTER]` retirée du texte informatif pour ne pas bloquer la prod après saisie).
+  - `@meta` de `index.html` et `boutique.html` reliés à `{{VILLE_H1}}`.
+  - `data/boutique.json` (`Dimanche.ferme: true`, ajout `editeur_rcs` / `editeur_ape`) et `admin/config.yml` (regex slug `^[A-Za-z0-9-]+$` alignée avec `validate.mjs`, regex SIRET acceptant les espaces).
+- **Accessibilité (`axe-core`) & responsive mobile `360×640`** :
+  - `assets/css/style.css` + `header.html` + `footer.html` + `politique-confidentialite.html` + `article.html` + `contact.html` :
+    - Débordement horizontal `360px` corrigé (`wordmark` HTML+CSS remplaçant le SVG sans dimensions, `.burger { flex: 0 0 44px }`, `.btn` multi-ligne autorisé, `min-width: 0` sur items Grid, badge compact sur cartes 2 colonnes, bouton appel sticky sans débordement).
+    - Contraste et liens corrigés (`a` global à 15.88:1 avec soulignement hors footer, `.erreur-404__code` en `--texte-3` 5.31:1).
+    - `label-content-name-mismatch` éliminé (`wordmark` et suppression d'`aria-label` redondant sur `.produit-card`), barre sticky passée en `<aside>` (`region`), tableau RGPD encapsulé dans `.table-scroll` focusable clavier (`tabindex="0"`), règle `[hidden] { display: none !important; }`, icône WhatsApp complète sur `article.html` et `contact.html`, attributs `class` dupliqués corrigés sur `index.html` et `click-and-collect.html`.
+
+### Vérifications exécutées après le dernier correctif
+- `npm run check:dev` : Build OK (`10 pages + 11 pages article dans _dist/`) · `VALIDATION OK` (`399` avertissements `[À COMPLÉTER]` attendus en mode dev).
+- Smoke tests HTTP (25 requêtes) : toutes les pages, fiches articles, assets, `/admin/`, `sitemap.xml`, `robots.txt` répondent `200` ; `/admin` redirige `301` ; route inexistante répond `404` ; `POST /click-and-collect.html` local répond `405`.
+- Audit navigateur headless (Edge) sur les **12 gabarits à `360×640`** : **0 erreur console/JS/réseau**, **0 débordement horizontal** (`vw=360, sw=360`), **0 violation `axe-core`**.
+- Tests E2E interactifs : menu burger + `Escape`, `prefers-reduced-motion`, filtres catalogue (`Joggers`, recherche, cumul `XL + noir`, état vide, reset), fiche article (taille `M` → URLs `wa.me` & `click-and-collect`, article en `rupture`), formulaires Click & Collect & Contact, JSON-LD `ClothingStore` et `Product`.
+- **Lighthouse Mobile** :
+  - `/index.html` : Perf **91**, A11y **100**, BP **100**, SEO **100** (LCP 3304 ms)
+  - `/catalogue.html` : Perf **98**, A11y **100**, BP **100**, SEO **100** (LCP 2330 ms)
+  - `/article-EXEMPLE-jogger-cargo-noir.html` : Perf **99**, A11y **100**, BP **100**, SEO **100** (LCP 2104 ms)
+  - `/click-and-collect.html` : Perf **98**, A11y **100**, BP **100**, SEO **100** (LCP 2104 ms)
+
+### Limites & restes à faire avant publication réelle
+- Identités `[À COMPLÉTER]` (`399` occurrences dans le build — bloquant volontairement `npm run check` en mode strict).
+- Visuels `EXEMPLE` à remplacer par le shooting réel de la boutique.
+- Vérifications INPI/EUIPO, relecture juridique Click & Collect, et activation Netlify (Identity + Git Gateway + Forms) sous le compte du patron.

@@ -5,29 +5,29 @@
 <section class="section" aria-labelledby="titres-mentions">
   <div class="container">
     <h1 id="titres-mentions">Mentions légales</h1>
-    <p class="u-text-2 u-mt-3">Document à compléter par l'éditeur avant mise en ligne. Les champs entre crochets sont des espaces réservés — ils ne seront plus affichés une fois remplis.</p>
+    <p class="u-text-2 u-mt-3">Informations légales de l'éditeur (alimentées depuis <code>data/boutique.json</code>) — à relire avec un professionnel du droit avant mise en ligne.</p>
 
     <h2 class="u-mt-6">1. Éditeur du site</h2>
     <ul class="footer-list u-mt-4">
-      <li>Raison sociale : [À COMPLÉTER — ex. EURL / SAS / EI Tenue de Rue]</li>
-      <li>Forme juridique et capital : [À COMPLÉTER]</li>
-      <li>SIREN / SIRET : [À COMPLÉTER]</li>
-      <li>RCS (ville d'immatriculation) + numéro : [À COMPLÉTER, si immatriculée]</li>
-      <li>Code APE/NAF : [À COMPLÉTER — ex. 47.69Z / 47.71Z]</li>
-      <li>TVA intracommunautaire : [À COMPLÉTER, si assujettie]</li>
-      <li>Adresse du siège : [À COMPLÉTER]</li>
-      <li>Téléphone : {{TEL_AFFICHE}} — Email : [À COMPLÉTER]</li>
-      <li>Directeur de la publication : [À COMPLÉTER — nom et qualité]</li>
+      <li>Raison sociale : {{EDITEUR_NOM}}</li>
+      <li>Forme juridique et capital : {{EDITEUR_STATUT}}</li>
+      <li>SIREN / SIRET : {{EDITEUR_SIRET}}</li>
+      <li>RCS (ville d'immatriculation) + numéro : {{EDITEUR_RCS}}</li>
+      <li>Code APE/NAF : {{EDITEUR_APE}}</li>
+      <li>TVA intracommunautaire : {{EDITEUR_TVA}}</li>
+      <li>Adresse du siège : {{EDITEUR_ADRESSE}}</li>
+      <li>Téléphone : {{TEL_AFFICHE}} — Email : <a href="mailto:{{EMAIL_LEGAL_HREF}}">{{EMAIL_LEGAL}}</a></li>
+      <li>Directeur de la publication : {{DIRECTEUR_PUBLICATION}}</li>
     </ul>
 
     <h2 class="u-mt-6">2. Hébergement</h2>
     <ul class="footer-list u-mt-4">
-      <li>Netlify, Inc. — 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis — <a href="https://www.netlify.com" rel="noopener" target="_blank">netlify.com</a></li>
+      <li>{{HEBERGEUR_NOM}} — {{HEBERGEUR_ADRESSE}} — <a href="{{HEBERGEUR_SITE}}" rel="noopener" target="_blank">{{HEBERGEUR_SITE}}</a></li>
       <li>Sauvegarde hors-ligne : une copie de ce site statique est conservée par l'éditeur (voir README §restauration).</li>
     </ul>
 
     <h2 class="u-mt-6">3. Propriété intellectuelle</h2>
-    <p class="u-mt-4 u-text-2">Le contenu du site (nom, logo, textes, photographies, charte) appartient à [À COMPLÉTER — raison sociale] ou à ses ayants droit. Toute reproduction sans autorisation écrite est interdite, hormis les exceptions prévues à l'article L122-5 du Code de la propriété intellectuelle. Le design et le code du site ont été réalisés pour le compte de l'éditeur.</p>
+    <p class="u-mt-4 u-text-2">Le contenu du site (nom, logo, textes, photographies, charte) appartient à {{EDITEUR_NOM}} ou à ses ayants droit. Toute reproduction sans autorisation écrite est interdite, hormis les exceptions prévues à l'article L122-5 du Code de la propriété intellectuelle. Le design et le code du site ont été réalisés pour le compte de l'éditeur.</p>
 
     <h2 class="u-mt-6">4. Responsabilité</h2>
     <p class="u-mt-4 u-text-2">La boutique met à jour le stock affiché régulièrement sans pouvoir garantir une disponibilité instantanée ni l'exactitude permanente des informations (horaires, tarifs, drops). La réservation click &amp; collect est une option, pas une vente à distance : la vente et la livraison (retrait) ont lieu en boutique. En cas d'erreur manifeste sur ce site (prix, référence), la boutique contactera la clientèle concernée et proposera une solution (identique ou équivalente) — jamais de facturation unilatérale.</p>

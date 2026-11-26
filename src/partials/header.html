@@ -1,14 +1,9 @@
 <header class="site-header">
   <div class="drop-band" data-drop-band>{{ANNONCE}}</div>
   <div class="container site-header__inner">
-    <a class="wordmark" href="index.html" aria-label="{{NOM}} — accueil">
-      <svg class="wordmark__svg" viewBox="0 0 190 32" role="img" aria-label="{{NOM}}" xmlns="http://www.w3.org/2000/svg">
-        <!-- Monogramme carré -->
-        <rect x="0" y="0" width="32" height="32" rx="7" fill="#FF5C00"/>
-        <text x="16" y="22.5" text-anchor="middle" font-family="Anton, Inter, sans-serif" font-size="17" fill="#16161A">TDR</text>
-        <!-- Wordmark -->
-        <text x="42" y="23" font-family="Anton, Inter, sans-serif" font-size="21.5" letter-spacing="0.5" fill="#F4F0E8">TENUE DE RUE</text>
-      </svg>
+    <a class="wordmark" href="index.html">
+      <span class="wordmark__mark" aria-hidden="true">TDR</span>
+      <span class="wordmark__name">{{NOM}}<span class="sr-only"> — accueil</span></span>
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
       <ul class="site-nav__list">

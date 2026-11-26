@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenue de Rue — La Maison | L'art de porter, sans contrainte.</title>
+  <meta name="description" content="Tenue de Rue, boutique de vêtements et accessoires à [À COMPLÉTER — quartier / ville]. L'art de porter, sans contrainte. Défilé, salon d'essayage et atelier sur mesure.">
+  <meta name="theme-color" content="#F6F1E9">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%231F3B33'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23B89B72'%3ETDR%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#defile">Aller à la collection</a>
+
+  <!-- Filtre SVG discret pour l'effet de brise sur le tissu (sans dépendance WebGL) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="tissu-brise" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence id="brise-turb" type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="2" seed="5" result="onde"/>
+        <feDisplacementMap id="brise-disp" in="SourceGraphic" in2="onde" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- =================================================================
+       EN-TÊTE ÉDITORIAL + INDICATEUR TEMPS RÉEL OUVERT / FERMÉ
+       ================================================================= -->
+  <header class="maison-header" id="top">
+    <div class="container maison-header__inner">
+      <a class="maison-marque" href="#top">
+        <span class="maison-marque__nom" id="header-nom">Tenue de Rue</span>
+        <span class="maison-marque__ville" id="header-ville">[À COMPLÉTER — quartier / ville]</span>
+      </a>
+
+      <nav class="maison-nav" aria-label="Visite de la maison">
+        <a href="#defile">Défilé</a>
+        <a href="#matieres">Tissus</a>
+        <a href="#salon">Salon d'essayage</a>
+        <a href="#curiosites">Curiosités</a>
+        <a href="#atelier">Atelier</a>
+      </nav>
+
+      <div class="maison-header__droite">
+        <p class="statut-maison" id="statut-maison" role="status" aria-live="polite">
+          <span class="statut-maison__point" aria-hidden="true"></span>
+          <span class="statut-maison__texte">Vérification des horaires…</span>
+        </p>
+        <button class="menu-burger" type="button" id="btn-menu-mobile" aria-expanded="false" aria-controls="nav-mobile" aria-label="Ouvrir le sommaire">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Navigation mobile" hidden>
+      <a href="#defile">01 · Le Défilé</a>
+      <a href="#matieres">02 · Le Toucher du Tissu</a>
+      <a href="#salon">03 · Le Salon d'Essayage</a>
+      <a href="#curiosites">04 · Cabinets de Curiosités</a>
+      <a href="#atelier">05 · L'Atelier sur Mesure</a>
+      <a href="#infos">06 · Informations &amp; Horaires</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- =================================================================
+         1. L'OUVERTURE : LE RIDEAU + RÉVÉLATION DE LA MAISON
+         ================================================================= -->
+    <section class="ouverture" id="ouverture" aria-label="Accueil de la maison">
+      <!-- Scène révélée derrière le rideau -->
+      <div class="container ouverture__scene">
+        <div class="ouverture__texte">
+          <p class="sur-titre" id="ouverture-lieu">Maison de sélection · [À COMPLÉTER — quartier / ville]</p>
+          <h1 class="ouverture__titre">
+            <span id="ouverture-nom">Tenue de Rue</span>
+            <em id="ouverture-slogan">« L'art de porter, sans contrainte. »</em>
+          </h1>
+          <p class="ouverture__intro">
+            Entrez pièce par pièce dans la collection. Prenez le temps d'effleurer les matières,
+            d'assembler votre silhouette au salon et de réserver en boutique sans précipitation.
+          </p>
+          <div class="ouverture__actions">
+            <a class="btn-champagne" href="#defile">Parcourir le défilé</a>
+            <a class="btn-ligne" href="#salon">Composer une tenue</a>
+          </div>
+        </div>
+
+        <figure class="ouverture__piece-une">
+          <div class="ouverture__cadre">
+            <img id="ouverture-img" src="img/look-jogger-cargo-noir.webp" alt="Look N° 01 — Jogger cargo noir" width="640" height="800" decoding="async">
+          </div>
+          <figcaption class="ouverture__legende">
+            <span class="num">Look N° 01</span>
+            <span id="ouverture-piece-nom">Jogger cargo — noir</span>
+            <span class="prix-fin" id="ouverture-piece-prix">49,00 €</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Grand rideau de lin/ivoire ondulant (mi-clos hors horaires) -->
+      <div class="rideau" id="rideau" data-etat="clos" role="region" aria-label="Rideau d'entrée">
+        <div class="rideau__panneau rideau__panneau--gauche" aria-hidden="true"></div>
+        <div class="rideau__panneau rideau__panneau--droite" aria-hidden="true"></div>
+        <div class="rideau__voile">
+          <p class="rideau__monogramme">TDR</p>
+          <p class="rideau__etat" id="rideau-etat">Ouverture de la maison</p>
+          <p class="rideau__message" id="rideau-message">
+            Faites défiler ou touchez l'écran pour écarter le rideau et découvrir la collection.
+          </p>
+          <button class="btn-champagne" type="button" id="btn-ouvrir-rideau">
+            Entrer dans la maison
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. LE DÉFILÉ HORIZONTAL (LOOKBOOK PODIUM)
+         ================================================================= -->
+    <section class="defile-section" id="defile" aria-labelledby="titre-defile">
+      <div class="container defile-entete">
+        <div>
+          <p class="sur-titre">01 · Le Podium</p>
+          <h2 id="titre-defile">Le Défilé <em>horizontal</em></h2>
+        </div>
+        <div class="defile-controles">
+          <span class="defile-compteur" id="defile-compteur" aria-live="polite">01 / 08</span>
+          <button class="btn-cercle" type="button" id="defile-prev" aria-label="Look précédent">←</button>
+          <button class="btn-cercle" type="button" id="defile-next" aria-label="Look suivant">→</button>
+        </div>
+      </div>
+
+      <div class="defile-piste" id="defile-piste" tabindex="0" role="region" aria-label="Défilé des pièces de la collection">
+        <!-- Généré par main.js depuis CATALOGUE_MAISON -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. LE TOUCHER DU TISSU (MACRO & SENSATIONS MATIÈRES)
+         ================================================================= -->
+    <section class="matieres-section" id="matieres" aria-labelledby="titre-matieres">
+      <div class="container">
+        <div class="section-entete-asymetrique">
+          <div>
+            <p class="sur-titre">02 · Savoir-faire textile</p>
+            <h2 id="titre-matieres">Le Toucher <em>du tissu</em></h2>
+          </div>
+          <p class="section-chapeau">
+            Survolez ou touchez chaque étoffe : la trame se révèle en vue macro et un souffle
+            léger anime le drapé. Chaque pièce indique sa main, son poids et son soin.
+          </p>
+        </div>
+
+        <div class="matieres-grille" id="matieres-grille">
+          <!-- Généré par main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. LE SALON D'ESSAYAGE : COMPOSEZ VOTRE TENUE
+         ================================================================= -->
+    <section class="salon-section" id="salon" aria-labelledby="titre-salon">
+      <div class="container">
+        <div class="section-entete-asymetrique">
+          <div>
+            <p class="sur-titre">03 · Salon feutré</p>
+            <h2 id="titre-salon">Composez <em>votre tenue</em></h2>
+          </div>
+          <p class="section-chapeau">
+            Glissez une pièce sur la silhouette ou touchez-la pour l'essayer. Ajustez vos tailles
+            et coloris, puis réservez la composition complète en un message.
+          </p>
+        </div>
+
+        <div class="salon-grille">
+          <!-- Colonne gauche : sélection des pièces -->
+          <div class="salon-armoire" id="salon-armoire" aria-label="Sélection des pièces à essayer">
+            <!-- Généré par main.js -->
+          </div>
+
+          <!-- Colonne centrale : silhouette neutre interactive -->
+          <div class="salon-cabine">
+            <div class="silhouette-zone" id="salon-dropzone" aria-label="Silhouette d'essayage — déposez une pièce ici">
+              <svg class="silhouette-svg" id="silhouette-svg" viewBox="0 0 260 440" role="img" aria-label="Silhouette présentant la tenue composée">
+                <!-- Socle -->
+                <ellipse cx="130" cy="418" rx="76" ry="9" fill="none" stroke="#B89B72" stroke-width="1"/>
+                <!-- Tête & cou neutres -->
+                <circle cx="130" cy="48" r="20" fill="none" stroke="#111111" stroke-width="1.2"/>
+                <path d="M122 68 L122 86 M138 68 L138 86" stroke="#111111" stroke-width="1.1"/>
+                <!-- Buste & bras neutres -->
+                <path d="M84 102 Q130 84 176 102 L198 205 L182 208 L166 132 L158 228 L102 228 L94 132 L78 208 L62 205 Z" fill="#EFE9DF" stroke="#111111" stroke-width="1.1"/>
+                <!-- Jambes neutres -->
+                <path d="M102 228 L96 406 M158 228 L164 406 M130 245 L125 406 M130 245 L135 406" stroke="#111111" stroke-width="1.1"/>
+                <!-- Calques dynamiques de la tenue -->
+                <g id="calque-bas"></g>
+                <g id="calque-haut"></g>
+                <g id="calque-accessoire"></g>
+              </svg>
+              <p class="silhouette-indice">Glissez une pièce ou cliquez pour habiller</p>
+            </div>
+          </div>
+
+          <!-- Colonne droite : fiche de réservation de la tenue -->
+          <aside class="salon-carnet" aria-label="Récapitulatif de la tenue composée">
+            <p class="sur-titre">Votre composition</p>
+            <h3 class="salon-carnet__titre">Carnet d'essayage</h3>
+            <div class="salon-slots" id="salon-slots">
+              <!-- Généré par main.js -->
+            </div>
+            <div class="salon-total">
+              <span>Total indicatif en boutique</span>
+              <strong class="prix-fin" id="salon-total-prix">0,00 €</strong>
+            </div>
+            <a class="btn-champagne btn-champagne--large" id="btn-reserver-tenue" href="#salon">
+              Je réserve cette tenue
+            </a>
+            <button class="btn-ligne btn-ligne--discret" type="button" id="btn-vider-salon">
+              Réinitialiser la silhouette
+            </button>
+            <p class="salon-note" id="salon-whatsapp-apercu" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. LES « AUTRES » : CABINETS DE CURIOSITÉS
+         ================================================================= -->
+    <section class="cabinets-section" id="curiosites" aria-labelledby="titre-curiosites">
+      <div class="container">
+        <div class="section-entete-asymetrique">
+          <div>
+            <p class="sur-titre">04 · Les Détails &amp; Objets</p>
+            <h2 id="titre-curiosites">Cabinets <em>de curiosités</em></h2>
+          </div>
+          <p class="section-chapeau">
+            Casquettes, mailles, bandeaux et pièces d'appoint reposent dans leurs tiroirs.
+            Tirez un tiroir pour découvrir l'objet sur velours ou papier précieux.
+          </p>
+        </div>
+
+        <div class="cabinets-grille" id="cabinets-grille">
+          <!-- Généré par main.js depuis CURIOSITES_MAISON -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. L'ATELIER SUR MESURE
+         ================================================================= -->
+    <section class="atelier-section" id="atelier" aria-labelledby="titre-atelier">
+      <div class="container">
+        <div class="atelier-entete">
+          <div>
+            <p class="sur-titre sur-titre--clair">05 · Retouches &amp; Sur-mesure</p>
+            <h2 id="titre-atelier">L'Atelier <em>sur mesure</em></h2>
+          </div>
+          <p class="atelier-intro">
+            Un tombé ajusté fait toute la tenue. Notre atelier adapte longueurs, coupes et
+            finitions sur place — trois temps calmes, sans précipitation.
+          </p>
+        </div>
+
+        <ol class="atelier-etapes">
+          <li class="atelier-etape">
+            <span class="atelier-etape__num">I</span>
+            <svg class="atelier-etape__illus" viewBox="0 0 80 64" fill="none" stroke="#B89B72" stroke-width="1.2" aria-hidden="true">
+              <path d="M12 16 C28 8, 52 24, 68 14 L68 50 C52 60, 28 44, 12 52 Z"/>
+              <path d="M24 14 L24 48 M40 16 L40 50 M56 16 L56 50" stroke-dasharray="2 3"/>
+            </svg>
+            <h3>Choix du tissu</h3>
+            <p>Sélection de la main, du poids et du coloris en pleine lumière parmi nos rouleaux et pièces du drop.</p>
+          </li>
+          <li class="atelier-etape">
+            <span class="atelier-etape__num">II</span>
+            <svg class="atelier-etape__illus" viewBox="0 0 80 64" fill="none" stroke="#B89B72" stroke-width="1.2" aria-hidden="true">
+              <path d="M10 42 Q40 16 70 34" />
+              <path d="M18 35 L20 40 M28 28 L29 33 M39 24 L39 29 M50 25 L49 30 M60 29 L58 34"/>
+              <circle cx="24" cy="48" r="7"/><circle cx="56" cy="48" r="7"/>
+            </svg>
+            <h3>Prise de mesures</h3>
+            <p>Tour de taille, aplomb de jambe, tombé d'épaule : relevé exact en centimètres pour votre morphologie.</p>
+          </li>
+          <li class="atelier-etape">
+            <span class="atelier-etape__num">III</span>
+            <svg class="atelier-etape__illus" viewBox="0 0 80 64" fill="none" stroke="#B89B72" stroke-width="1.2" aria-hidden="true">
+              <path d="M40 8 L40 16 M22 24 L40 16 L58 24"/>
+              <path d="M26 24 L26 54 L54 54 L54 24"/>
+              <path d="M33 34 L47 44 M47 34 L33 44" stroke-dasharray="2 2"/>
+            </svg>
+            <h3>Essayage &amp; finition</h3>
+            <p>Dernier contrôle en cabine, ourlet ou reprise à la main et remise de votre pièce prête à porter.</p>
+          </li>
+        </ol>
+
+        <div class="atelier-cta">
+          <a class="btn-champagne btn-champagne--large" id="btn-atelier-rdv" href="#infos">
+            Prendre rendez-vous
+          </a>
+          <p class="atelier-note">Réponse sur WhatsApp · Retouches réalisées en boutique</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       8. PIED DE PAGE & INFOS PRATIQUES
+       ================================================================= -->
+  <footer class="maison-footer" id="infos">
+    <div class="container">
+      <div class="footer-grille">
+        <div class="footer-col">
+          <p class="sur-titre">La Maison</p>
+          <p class="footer-marque" id="footer-nom">Tenue de Rue</p>
+          <p class="footer-slogan">« L'art de porter, sans contrainte. »</p>
+          <p class="footer-statut" id="footer-statut"></p>
+        </div>
+
+        <div class="footer-col">
+          <p class="sur-titre">Coordonnées</p>
+          <ul class="footer-liste" id="footer-coordonnees">
+            <!-- Rempli par main.js depuis BOUTIQUE_MAISON -->
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="sur-titre">Horaires d'ouverture</p>
+          <ul class="horaires-liste" id="footer-horaires">
+            <!-- Rempli par main.js depuis BOUTIQUE_MAISON -->
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="sur-titre">Réseaux &amp; Services</p>
+          <ul class="footer-liste" id="footer-reseaux">
+            <!-- Rempli par main.js depuis BOUTIQUE_MAISON -->
+          </ul>
+          <p class="footer-tailles-lien">
+            <button class="lien-discret" type="button" data-ouvrir-tailles>
+              Consulter le guide des tailles (cm)
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bas">
+        <span>© <span id="footer-annee">2026</span> <span id="footer-copyright-nom">Tenue de Rue</span> · Sélection streetwear &amp; salon d'essayage.</span>
+        <a href="../index.html">Accéder au site vitrine classique</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODALE GUIDE DES TAILLES (MENSURATIONS EN CM)
+       ================================================================= -->
+  <dialog class="modale-tailles" id="modale-tailles" aria-labelledby="titre-modale-tailles">
+    <div class="modale-tailles__carte">
+      <div class="modale-tailles__entete">
+        <div>
+          <p class="sur-titre">Repères en centimètres</p>
+          <h2 id="titre-modale-tailles">Guide <em>des tailles</em></h2>
+        </div>
+        <button class="btn-cercle" type="button" id="btn-fermer-tailles" aria-label="Fermer le guide des tailles">×</button>
+      </div>
+      <p class="modale-tailles__note" id="modale-tailles-contexte">
+        Mesures à plat indicatives en cm. En cas d'hésitation entre deux tailles, précisez-le dans votre message WhatsApp.
+      </p>
+
+      <h3>Bas — Joggers &amp; Baggies</h3>
+      <div class="table-wrap" tabindex="0">
+        <table class="table-tailles">
+          <thead><tr><th scope="col">Taille</th><th scope="col">Tour de taille</th><th scope="col">Tour de hanches</th><th scope="col">Entrejambe</th></tr></thead>
+          <tbody>
+            <tr><td>XS</td><td>64 – 70 cm</td><td>86 – 92 cm</td><td>74 cm</td></tr>
+            <tr><td>S</td><td>70 – 76 cm</td><td>92 – 98 cm</td><td>76 cm</td></tr>
+            <tr><td>M</td><td>76 – 84 cm</td><td>98 – 104 cm</td><td>78 cm</td></tr>
+            <tr><td>L</td><td>84 – 94 cm</td><td>104 – 112 cm</td><td>80 cm</td></tr>
+            <tr><td>XL</td><td>94 – 106 cm</td><td>112 – 120 cm</td><td>82 cm</td></tr>
+            <tr><td>XXL</td><td>106 – 118 cm</td><td>120 – 128 cm</td><td>84 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Hauts — Bodys &amp; Survêtements</h3>
+      <div class="table-wrap" tabindex="0">
+        <table class="table-tailles">
+          <thead><tr><th scope="col">Taille</th><th scope="col">Poitrine</th><th scope="col">Épaule à épaule</th><th scope="col">Longueur dos</th></tr></thead>
+          <tbody>
+            <tr><td>XS</td><td>82 – 88 cm</td><td>40 cm</td><td>64 cm</td></tr>
+            <tr><td>S</td><td>88 – 94 cm</td><td>42 cm</td><td>66 cm</td></tr>
+            <tr><td>M</td><td>94 – 102 cm</td><td>45 cm</td><td>69 cm</td></tr>
+            <tr><td>L</td><td>102 – 110 cm</td><td>48 cm</td><td>72 cm</td></tr>
+            <tr><td>XL</td><td>110 – 118 cm</td><td>51 cm</td><td>75 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="modale-tailles__tu">
+        <strong>Accessoires Taille Unique (TU) :</strong> casquettes réglables de 54 à 61 cm · bandeaux extensibles de 52 à 60 cm · chaussettes couvrant du 37 au 45.
+      </p>
+    </div>
+  </dialog>
+</body>
+</html>

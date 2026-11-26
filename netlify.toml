@@ -8,7 +8,7 @@
 
 [build]
   command = "node scripts/build.mjs && node scripts/validate.mjs"
-  publish = "."
+  publish = "_dist"
 
 [build.environment]
   NODE_VERSION = "20"

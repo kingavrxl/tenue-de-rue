@@ -15,4 +15,5 @@ Thumbs.db
 
 # Artefacts locaux
 dist/
+_dist/
 .netlify/

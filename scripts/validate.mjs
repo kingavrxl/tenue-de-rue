@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
  * validate.mjs — Garde-fous avant publication Netlify.
+ * Vérifie les sources (data/) ET le build généré dans _dist/.
  * Zéro dépendance. Échouer ici = le site ne part pas en prod.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, dirname, extname } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const DIST = join(ROOT, '_dist');
+const readRoot = (p) => readFileSync(join(ROOT, p), 'utf8');
+const readDist = (p) => readFileSync(join(DIST, p), 'utf8');
 const errors = [];
 const warnings = [];
 const ok = (msg) => console.log('  ✓', msg);
@@ -18,15 +21,26 @@ const DEV = process.argv.includes('--dev'); // local : placeholders = avertissem
 
 console.log('\nValidation du site Tenue de Rue\n==============================');
 
+if (!existsSync(DIST)) {
+  err('_dist/ absent — lancez npm run build');
+}
+
 // ---------- 1. produits.json ----------
 let P;
-try { P = JSON.parse(read('data/produits.json')); if (P && Array.isArray(P.produits)) P = P.produits; ok('data/produits.json : JSON valide'); } catch (e) { err('produits.json invalide : ' + e.message); P = []; }
+try {
+  P = JSON.parse(readRoot('data/produits.json'));
+  if (P && Array.isArray(P.produits)) P = P.produits;
+  ok('data/produits.json : JSON valide');
+} catch (e) {
+  err('produits.json invalide : ' + e.message);
+  P = [];
+}
 const CATS = ['Joggers', 'Baggies', 'Survêtements', 'Bodys', 'Accessoires'];
 const STOCKS = ['en_stock', 'dernieres_tailles', 'rupture'];
 const ids = new Set();
 for (const [i, p] of P.entries()) {
   const at = 'produits[' + i + '] (' + (p.id || 'sans id') + ')';
-  if (!p.id || !/^[A-Za-z0-9-]+$/.test(p.id)) err(at + ' : id manquant ou non slug (a-z 0-9 -)');
+  if (!p.id || !/^[A-Za-z0-9-]+$/.test(p.id)) err(at + ' : id manquant ou non slug (a-z A-Z 0-9 -)');
   if (ids.has(p.id)) err(at + ' : id DUPLIQUÉ');
   ids.add(p.id);
   if (!p.nom || p.nom.length < 3) err(at + ' : nom manquant');
@@ -39,16 +53,17 @@ for (const [i, p] of P.entries()) {
   else for (const ph of p.photos) {
     if (!existsSync(join(ROOT, ph))) err(at + ' : photo introuvable → ' + ph);
     else if (statSync(join(ROOT, ph)).size > 220 * 1024) warn(at + ' : photo > 220 Ko (à optimiser) → ' + ph);
+    if (existsSync(DIST) && !existsSync(join(DIST, ph))) err(at + ' : photo absente de _dist/ → ' + ph);
   }
   if (typeof p.actif !== 'boolean') err(at + ' : actif doit être true/false');
 }
-const actifs = P.filter((p) => p.actif !== false).length;
-if (actifs === 0) err('aucun produit actif : le catalogue serait vide');
-ok('produits.json : ' + P.length + ' articles (' + actifs + ' actifs)');
+const actifs = P.filter((p) => p.actif !== false);
+if (actifs.length === 0) err('aucun produit actif : le catalogue serait vide');
+ok('produits.json : ' + P.length + ' articles (' + actifs.length + ' actifs)');
 
 // ---------- 2. boutique.json ----------
 let B;
-try { B = JSON.parse(read('data/boutique.json')); ok('data/boutique.json : JSON valide'); } catch (e) { err('boutique.json invalide : ' + e.message); B = {}; }
+try { B = JSON.parse(readRoot('data/boutique.json')); ok('data/boutique.json : JSON valide'); } catch (e) { err('boutique.json invalide : ' + e.message); B = {}; }
 for (const k of ['nom', 'baseline', 'domaine_public', 'contact', 'horaires', 'legal']) {
   if (!B[k]) err('boutique.json : clé « ' + k + ' » manquante');
 }
@@ -58,43 +73,63 @@ if (B.contact && B.contact.whatsapp && !B.contact.whatsapp.includes('[À') && !/
   err('whatsapp doit être le numéro wa.me SANS + ni espaces, ex. 33612345678 (reçu : ' + B.contact.whatsapp + ')');
 }
 
-// ---------- 3. Fraîcheur des fichiers générés ----------
-// Les fichiers générés sont déterministes (aucune date) : comparaison exacte.
+// ---------- 3. Fraîcheur des fichiers générés dans _dist/ ----------
 const GEN_BON = '/* GÉNÉRÉ par scripts/build.mjs — NE PAS ÉDITER. Source : data/boutique.json */\n';
-for (const f of ['assets/js/config.js', 'assets/js/produits.js', 'sitemap.xml']) {
-  if (!existsSync(join(ROOT, f))) err(f + ' absent — lancez npm run build');
-}
-if (existsSync(join(ROOT, 'assets/js/config.js'))) {
-  const expected = GEN_BON + 'window.BOUTIQUE = ' + JSON.stringify(B, null, 2) + ';\n';
-  if (read('assets/js/config.js') !== expected) err('assets/js/config.js différent de data/boutique.json — lancez npm run build');
-  else ok('config.js en phase avec boutique.json');
-}
-if (existsSync(join(ROOT, 'assets/js/produits.js'))) {
-  const expected = GEN_BON.replace('boutique.json', 'produits.json') + 'window.__PRODUITS__ = ' + JSON.stringify(P, null, 2) + ';\n';
-  if (read('assets/js/produits.js') !== expected) err('assets/js/produits.js différent de produits.json — lancez npm run build');
-  else ok('produits.js en phase avec produits.json');
+if (existsSync(DIST)) {
+  for (const f of ['assets/js/config.js', 'assets/js/produits.js', 'sitemap.xml', 'robots.txt', 'admin/index.html', 'admin/config.yml']) {
+    if (!existsSync(join(DIST, f))) err('_dist/' + f + ' absent — lancez npm run build');
+  }
+  if (existsSync(join(DIST, 'assets/js/config.js'))) {
+    const expected = GEN_BON + 'window.BOUTIQUE = ' + JSON.stringify(B, null, 2) + ';\n';
+    if (readDist('assets/js/config.js') !== expected) err('_dist/assets/js/config.js différent de data/boutique.json — lancez npm run build');
+    else ok('config.js en phase avec boutique.json');
+  }
+  if (existsSync(join(DIST, 'assets/js/produits.js'))) {
+    const expected = GEN_BON.replace('boutique.json', 'produits.json') + 'window.__PRODUITS__ = ' + JSON.stringify(P, null, 2) + ';\n';
+    if (readDist('assets/js/produits.js') !== expected) err('_dist/assets/js/produits.js différent de produits.json — lancez npm run build');
+    else ok('produits.js en phase avec produits.json');
+  }
+  for (const p of actifs) {
+    const af = 'article-' + p.id + '.html';
+    if (!existsSync(join(DIST, af))) err('_dist/' + af + ' absent — lancez npm run build');
+  }
+  if (existsSync(join(DIST, 'sitemap.xml'))) {
+    const sm = readDist('sitemap.xml');
+    for (const excluded of ['404.html', 'mentions-legales.html', 'politique-confidentialite.html', 'politique-echanges.html']) {
+      if (sm.includes(excluded)) err('sitemap.xml contient une page exclue (noindex/404) : ' + excluded);
+    }
+  }
 }
 
-// ---------- 4. HTML générés : liens relatifs + pas de fuite ----------
-const htmlFiles = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
-const attrRe = /(?:src|href)="([^"#?]+)[^"]*"/g;
+// ---------- 4. HTML générés dans _dist/ : liens relatifs + pas de fuite ----------
+const htmlFiles = existsSync(DIST) ? readdirSync(DIST).filter((f) => f.endsWith('.html')) : [];
+const attrRe = /(?:src|href|poster)="([^"#?]+)[^"]*"/g;
 for (const f of htmlFiles) {
-  const html = read(f);
+  const html = readDist(f);
+  if (!html.startsWith('<!DOCTYPE html>')) err(f + ' : ne commence pas par <!DOCTYPE html>');
   let m;
   while ((m = attrRe.exec(html))) {
     const url = m[1];
     if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(url)) continue;
     if (url.startsWith('[')) continue; // placeholder [À COMPLÉTER], compté à l'étape 5
-    if (url.startsWith('/')) { if (!existsSync(join(ROOT, url.slice(1))) && !url.includes('admin')) err(f + ' → lien absolu cassé : ' + url); continue; }
-    const target = join(ROOT, url);
-    if (!existsSync(target)) err(f + ' → fichier référencé introuvable : ' + url);
+    if (url.startsWith('/')) {
+      const clean = url.slice(1);
+      if (clean === '' && existsSync(join(DIST, 'index.html'))) continue;
+      if (!existsSync(join(DIST, clean)) && !existsSync(join(DIST, clean, 'index.html'))) {
+        err(f + ' → lien absolu cassé : ' + url);
+      }
+      continue;
+    }
+    const target = join(DIST, url);
+    if (!existsSync(target)) err(f + ' → fichier référencé introuvable dans _dist/ : ' + url);
   }
-  if (/\{\{[A-Z0-9_]+\}\}/.test(html)) err(f + ' : token {{…}} non résolu laissé dans la page');
+  if (/\{\{[> ]*[A-Z0-9_a-z]+\}\}/.test(html)) err(f + ' : token {{…}} non résolu laissé dans la page');
+  if (html.includes('@meta')) err(f + ' : commentaire @meta resté dans la sortie HTML');
 }
-ok('HTML : ' + htmlFiles.length + ' pages, liens internes vérifiés');
+ok('HTML (_dist/) : ' + htmlFiles.length + ' pages, liens internes vérifiés');
 
 // ---------- 5. Contenu interdit ----------
-const built = htmlFiles.map(read).join('\n');
+const built = htmlFiles.map(readDist).join('\n');
 for (const bad of ['lorem ipsum', 'Lorem Ipsum', 'TODO', 'FIXME']) {
   if (built.includes(bad)) err('motif interdit trouvé : ' + bad);
 }
@@ -106,17 +141,17 @@ if (placeholders > 0) {
 const exemples = (built.match(/EXEMPLE/g) || []).length;
 ok('Contenu : ' + exemples + ' occurrences « EXEMPLE » (données fictives marquées)');
 
-// ---------- 6. Fichiers > 8 Mo (hors vidéo) ----------
+// ---------- 6. Fichiers > 8 Mo dans _dist/ ----------
 const walk = (dir) => {
+  if (!existsSync(dir)) return;
   for (const name of readdirSync(dir, { withFileTypes: true })) {
-    if (name.name.startsWith('.') || name.name === 'node_modules' || name.name === 'src') continue;
     const full = join(dir, name.name);
     if (name.isDirectory()) { walk(full); continue; }
     const size = statSync(full).size;
     if (size > 8 * 1024 * 1024) err('fichier > 8 Mo : ' + full);
   }
 };
-walk(ROOT);
+walk(DIST);
 
 // ---------- Résultat ----------
 console.log('\n==============================');

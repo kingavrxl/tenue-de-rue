@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  const fabriqueChips = (conteneurId, valeurs, cle) => {
+  const fabriqueChips = (conteneurId, valeurs, cle, onChange) => {
     const cont = document.getElementById(conteneurId);
     if (!cont) return;
     valeurs.forEach((val) => {
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         etat[cle] = val;
         cont.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
-        rendre();
+        if (onChange) onChange();
       });
       cont.appendChild(btn);
     });
@@ -47,9 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const tailles = ['Toutes', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'TU'];
     const couleurs = ['Toutes', ...new Set(actifs.flatMap((p) => p.couleurs || []))].sort((a, b) => a === 'Toutes' ? -1 : b === 'Toutes' ? 1 : a.localeCompare(b, 'fr'));
 
-    fabriqueChips('filtre-categorie', categories, 'categorie');
-    fabriqueChips('filtre-taille', tailles, 'taille');
-    fabriqueChips('filtre-couleur', couleurs, 'couleur');
+    fabriqueChips('filtre-categorie', categories, 'categorie', () => rendre());
+    fabriqueChips('filtre-taille', tailles, 'taille', () => rendre());
+    fabriqueChips('filtre-couleur', couleurs, 'couleur', () => rendre());
 
     const recherche = document.getElementById('recherche-input');
     recherche.value = etat.q;
@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rendre();
   }).catch(() => {
     count.textContent = '0';
-    grid.innerHTML = '<p class="u-text-2">Le catalogue n’a pas pu se charger. Recharge la page — ou appelle la boutique au ' + (window.BOUTIQUE ? window.BOUTIQUE.tel_affiche : 'téléphone') + '.</p>';
+    const tel = window.BOUTIQUE && window.BOUTIQUE.contact ? window.BOUTIQUE.contact.telephone_affiche : 'téléphone';
+    grid.innerHTML = '<p class="u-text-2">Le catalogue n’a pas pu se charger. Recharge la page — ou appelle la boutique au ' + window.TDR.echapper(tel) + '.</p>';
   });
 });

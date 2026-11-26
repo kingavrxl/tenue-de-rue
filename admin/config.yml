@@ -71,7 +71,9 @@ collections:
             fields:
               - { label: "Raison sociale / nom", name: editeur_nom, widget: string }
               - { label: "Statut & capital", name: editeur_statut, widget: string }
-              - { label: "SIRET (14 chiffres)", name: editeur_siret, widget: string, pattern: ["^[0-9 ]{14}$|^[0-9]{14}$", "14 chiffres attendus"] }
+              - { label: "SIRET (14 chiffres)", name: editeur_siret, widget: string, pattern: ["^([0-9]\\s*){14}$", "14 chiffres attendus"] }
+              - { label: "RCS (ville + numéro)", name: editeur_rcs, widget: string, required: false }
+              - { label: "Code APE / NAF", name: editeur_ape, widget: string, required: false, hint: "Ex. 47.71Z (commerce de détail d'habillement)" }
               - { label: "Adresse éditeur", name: editeur_adresse, widget: string }
               - { label: "TVA intracommunautaire", name: editeur_tva, widget: string, required: false, hint: "Supprime la ligne du site si non applicable (voir mentions-legales.html)" }
               - { label: "Directeur de la publication", name: directeur_publication, widget: string }
@@ -100,7 +102,7 @@ collections:
             label_singular: "Article"
             summary: "{{nom}} — {{categorie}} — {{stock}}"
             fields:
-              - { label: "ID (slug unique)", name: id, widget: string, hint: "ex. EXEMPLE-jogger-cargo-noir — utilisé dans l'URL de la fiche. Minuscules, chiffres et tirets. Ne jamais le modifier après publication.", pattern: ["^[a-z0-9-]+$", "Slug attendu : minuscules, chiffres et tirets"] }
+              - { label: "ID (slug unique)", name: id, widget: string, hint: "ex. jogger-cargo-noir — utilisé dans l'URL de la fiche. Lettres, chiffres et tirets. Ne jamais le modifier après publication.", pattern: ["^[A-Za-z0-9-]+$", "Slug attendu : lettres, chiffres et tirets"] }
               - { label: "Nom affiché", name: nom, widget: string }
               - { label: "Catégorie", name: categorie, widget: select, options: ["Joggers", "Baggies", "Survêtements", "Bodys", "Accessoires"] }
               - { label: "Prix (en centimes)", name: prix_cents, widget: number, value_type: int, min: 1, hint: "49,00 € = 4900. Toujours un entier." }
