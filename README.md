@@ -31,10 +31,12 @@ Aucune installation de dépendance n'est nécessaire au runtime (`node_modules/`
 ## 3. Structure du dépôt
 
 ```
-├── _dist/                 (généré par npm run build — ignoré par Git, publié par Netlify)
+├── _dist/                 (généré par npm run build — ignoré par Git, publié par Netlify / Pages)
+├── .github/workflows/     (ci-pages.yml — build/validation auto + déploiement GitHub Pages)
 ├── src/
 │   ├── partials/          (head, header, footer — gabarits communs)
 │   └── pages/             (sources des pages — c'est ICI qu'on modifie les textes)
+├── la-maison/             (variante éditoriale « La Maison », autonome + GUIDE-AJOUT-PIECE.md)
 ├── admin/                 (console /admin — Decap CMS embarqué, LICENSE MIT incluse)
 ├── assets/
 │   ├── css/  js/  fonts/  img/  video/    (design system, JS modulaire, polices, médias)
@@ -75,6 +77,12 @@ répercute les changements partout (pages, horaires du footer, filtres du catalo
    (`boutique.json`), refaire un commit (les URLs canonical, OG et sitemap doivent être définitives
    avant la mise en ligne réelle), puis mettre les réseaux du patron à jour (bio Instagram, Google
    Business Profile — voir § 10).
+
+> **Aperçu en ligne via GitHub Pages (dépôt `kingavrxl/tenue-de-rue`) :** le workflow
+> `.github/workflows/ci-pages.yml` valide chaque push et prépare `_dist/` pour GitHub Pages.
+> Pour l'activer en prévisualisation sur GitHub : *Settings → Pages → Source : GitHub Actions*.
+> Les deux versions seront alors consultables en ligne (`/` et `/la-maison/`), tandis que la mise
+> en production finale reste recommandée sur **Netlify** (formulaires natifs, CSP stricte et `/admin`).
 
 ## 5. Modifier le site sans savoir coder — la console /admin
 

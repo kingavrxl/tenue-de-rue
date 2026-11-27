@@ -328,6 +328,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function calculerStatutOuverture() {
+    if (new URLSearchParams(window.location.search).get('preview') === 'ferme') {
+      return { ouvert: false, jourIndex: lireHeureBoutique().dayIdx, detail: 'demain à 11h00' };
+    }
     const { dayIdx, minutes } = lireHeureBoutique();
     const auj = BOUTIQUE_MAISON.horaires.find((x) => x.index === dayIdx);
     if (auj && !auj.ferme && minutes >= toMin(auj.ouverture) && minutes < toMin(auj.fermeture)) {
@@ -391,6 +394,11 @@ document.addEventListener('DOMContentLoaded', () => {
   ['wheel', 'touchstart'].forEach((evt) => {
     window.addEventListener(evt, ouvrirRideau, { once: true, passive: true });
   });
+  window.addEventListener('keydown', (e) => {
+    if (!rideauOuvert && (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ')) {
+      ouvrirRideau();
+    }
+  });
   window.addEventListener('scroll', () => { if (window.scrollY > 12) ouvrirRideau(); }, { passive: true });
 
   /* Menu mobile */
@@ -445,7 +453,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function lierToucherTissu(zone, bouton) {
     let fige = false;
-    zone.addEventListener('pointerenter', () => {
+    const basculer = (e) => {
+      e.stopPropagation();
+      chargerMacro(zone);
+      fige = !fige;
+      zone.classList.toggle('est-touche', fige);
+      if (bouton) {
+        bouton.setAttribute('aria-pressed', String(fige));
+        bouton.textContent = fige ? 'Revenir à la pièce' : 'Toucher le tissu';
+      }
+      if (fige) animerBrise(6);
+    };
+    zone.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
       chargerMacro(zone);
       if (!fige) zone.classList.add('est-touche');
       animerBrise(5);
@@ -453,20 +473,13 @@ document.addEventListener('DOMContentLoaded', () => {
     zone.addEventListener('pointermove', (e) => {
       if (zone.classList.contains('est-touche')) animerBrise(Math.abs(e.movementX) + Math.abs(e.movementY) > 6 ? 7 : 4);
     });
-    zone.addEventListener('pointerleave', () => {
+    zone.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
       if (!fige) zone.classList.remove('est-touche');
     });
-    if (bouton) {
-      bouton.addEventListener('click', (e) => {
-        e.stopPropagation();
-        chargerMacro(zone);
-        fige = !fige;
-        zone.classList.toggle('est-touche', fige);
-        bouton.setAttribute('aria-pressed', String(fige));
-        bouton.textContent = fige ? 'Revenir à la pièce' : 'Toucher le tissu';
-        if (fige) animerBrise(6);
-      });
-    }
+    const media = zone.querySelector('.look-cadre, .matiere-carte__media');
+    if (media) media.addEventListener('click', basculer);
+    if (bouton) bouton.addEventListener('click', basculer);
   }
 
   /* ------------------------------------------------------------------------
@@ -764,8 +777,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function majLienReservation() {
       const selectionnees = Object.values(composition).filter((x) => x.piece);
+      delete apercuWhatsapp.dataset.preview;
       if (!selectionnees.length) {
         btnReserverTenue.href = '#salon';
+        btnReserverTenue.dataset.message = '';
         apercuWhatsapp.textContent = 'Sélectionnez au moins une pièce pour composer votre tenue.';
         return;
       }
@@ -773,10 +788,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const details = selectionnees.map((x) => '• ' + x.piece.nom + ' — taille ' + x.taille + ' (' + x.couleur + ')').join('\n');
       const message = 'Bonjour ! Je souhaite réserver cette tenue composée au salon :\n' + details + '\nTotal indicatif : ' + eur(total);
       btnReserverTenue.href = waHref(message);
+      btnReserverTenue.dataset.message = message;
       apercuWhatsapp.textContent = estWhatsappConfigure()
         ? 'Message WhatsApp prêt (' + selectionnees.length + ' pièce' + (selectionnees.length > 1 ? 's' : '') + ').'
-        : 'Aperçu du message prêt — complétez le numéro WhatsApp dans main.js pour activer l’envoi direct.';
+        : 'Aperçu prêt — cliquez sur « Je réserve cette tenue » pour prévisualiser le message (numéro WhatsApp à compléter dans main.js).';
     }
+
+    btnReserverTenue.addEventListener('click', (e) => {
+      if (estWhatsappConfigure()) return;
+      e.preventDefault();
+      const msg = btnReserverTenue.dataset.message;
+      if (!msg) return;
+      apercuWhatsapp.dataset.preview = 'true';
+      apercuWhatsapp.textContent = 'Aperçu du message WhatsApp (à activer en renseignant BOUTIQUE_MAISON.whatsapp) :\n' + msg;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+    });
 
     if (dropzone) {
       dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('est-survole'); });

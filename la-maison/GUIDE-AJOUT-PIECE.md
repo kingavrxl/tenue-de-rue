@@ -14,7 +14,7 @@ Ouvrez `main.js` et modifiez l'objet `BOUTIQUE_MAISON` (lignes 11 à 32) :
 - `quartierVille` : ex. `'Croix-Rousse · Lyon'`
 - `adresse`, `telephoneAffiche`, `email`, `reseaux`
 - `whatsapp` : uniquement les chiffres au format international sans `+` ni espaces (ex. `'33612345678'`)
-- `horaires` : le site met à jour automatiquement le badge *Ouverte / Fermée* et referme le rideau à moitié hors horaires.
+- `horaires` : le site met à jour automatiquement le badge *Ouverte / Fermée* et referme le rideau à moitié hors horaires (ajoutez `?preview=ferme` à l'URL pour tester l'état fermé à tout moment).
 
 ---
 

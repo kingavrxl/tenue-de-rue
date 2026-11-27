@@ -107,3 +107,15 @@ Recherche de preuves réelles AVANT validation du plan :
 - Identités `[À COMPLÉTER]` (`399` occurrences dans le build — bloquant volontairement `npm run check` en mode strict).
 - Visuels `EXEMPLE` à remplacer par le shooting réel de la boutique.
 - Vérifications INPI/EUIPO, relecture juridique Click & Collect, et activation Netlify (Identity + Git Gateway + Forms) sous le compte du patron.
+
+## Étape 7 — Variante éditoriale `la-maison/`, CI/CD GitHub & finitions UX (2026-11-27)
+
+- **Variante autonome `la-maison/`** (`index.html`, `style.css`, `main.js`, `GUIDE-AJOUT-PIECE.md`, 19 WebP 6–25 Ko générés localement, polices OFL embarquées) :
+  - Ouverture par rideau ivoire/champagne (ouvert au scroll/toucher/clavier, état `mi-clos` automatique hors horaires et testable via `?preview=ferme`).
+  - Défilé horizontal avec changement fluide de teinte `--podium-bg`, parallaxe légère et fiches matières.
+  - Vue macro tissu au survol ou clic direct sur l'image/bouton + filtre SVG `#tissu-brise` (coupé sous `prefers-reduced-motion`).
+  - Salon d'essayage interactif (clic + glisser-déposer sur silhouette SVG, tailles réelles, aperçu instantané du message WhatsApp si numéro non encore saisi).
+  - Cabinets de curiosités à tiroirs (velours vert, papier encre, velours bronze), atelier sur mesure en 3 étapes, modale guide des tailles en cm, indicateur temps réel `Europe/Paris`.
+- **GitHub & Automatisation** :
+  - Dépôt relié à `https://github.com/kingavrxl/tenue-de-rue.git` (`main`).
+  - Workflow `.github/workflows/ci-pages.yml` ajouté pour exécuter `build.mjs && validate.mjs --dev` à chaque push/PR et déployer `_dist/` sur GitHub Pages (après activation de *Source: GitHub Actions* dans les réglages GitHub).

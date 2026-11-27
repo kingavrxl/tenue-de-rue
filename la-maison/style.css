@@ -362,7 +362,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
   transition: transform 600ms var(--courbe);
 }
 .look-cadre {
-  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; cursor: pointer;
   will-change: transform;
 }
 .look-img, .look-macro {
@@ -422,7 +422,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
   border: 1px solid var(--filet); background: var(--ivoire); padding: 14px;
   display: flex; flex-direction: column; gap: 12px;
 }
-.matiere-carte__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--filet-clair); }
+.matiere-carte__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--filet-clair); cursor: pointer; }
 .matiere-carte__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 600ms var(--courbe); }
 .matiere-carte__macro { opacity: 0; }
 .matiere-carte.est-touche .matiere-carte__macro { opacity: 1; filter: url(#tissu-brise); }
@@ -498,6 +498,12 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
 .salon-total strong { font-size: 1.65rem; }
 .salon-carnet .btn-champagne { margin-bottom: 10px; }
 .salon-note { margin-top: 12px; font-size: 0.8rem; color: var(--encre-doux); overflow-wrap: anywhere; }
+.salon-note[data-preview="true"] {
+  border-left: 2px solid var(--champagne);
+  padding-left: 10px;
+  color: var(--encre);
+  white-space: pre-line;
+}
 
 /* ---------- 9. Cabinets de curiosités ---------- */
 .cabinets-section {
