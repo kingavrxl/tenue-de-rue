@@ -10,25 +10,25 @@
    1. INFORMATIONS DE LA BOUTIQUE (à compléter avant mise en ligne)
    -------------------------------------------------------------------------- */
 const BOUTIQUE_MAISON = {
-  nom: 'Tenue de Rue',
-  quartierVille: '[À COMPLÉTER — quartier / ville]',
+  nom: 'Chic Trend',
+  quartierVille: 'Akpakpa PK3 · Cotonou, Bénin',
   slogan: "L'art de porter, sans contrainte.",
-  adresse: '[À COMPLÉTER — adresse complète de la boutique]',
-  whatsapp: '[À COMPLÉTER — numéro wa.me sans + ni espaces, ex. 33612345678]',
-  telephoneAffiche: '[À COMPLÉTER — ex. 04 78 00 00 00]',
-  email: '[À COMPLÉTER — e-mail de la boutique]',
+  adresse: 'Nouveau Marché de Missèbo, Akpakpa PK3, Cotonou, Bénin',
+  whatsapp: '2290167688994',
+  telephoneAffiche: '01 51 54 64 51',
+  email: 'mourtadorayilerou53@gmail.com',
   reseaux: [
-    { nom: 'Instagram', label: '[À COMPLÉTER — @handle]', url: '#infos' },
-    { nom: 'Facebook', label: '[À COMPLÉTER — page Facebook]', url: '#infos' },
-    { nom: 'TikTok', label: '[À COMPLÉTER — @tiktok]', url: '#infos' }
+    { nom: 'Instagram', label: 'Chic Trend', url: '' },
+    { nom: 'Facebook', label: 'Chic Trend', url: '' },
+    { nom: 'TikTok', label: 'Mourtador Ayilerou', url: '' }
   ],
   horaires: [
-    { jour: 'Lundi', index: 1, ferme: true, ouverture: null, fermeture: null, texte: 'Fermé' },
-    { jour: 'Mardi', index: 2, ferme: false, ouverture: '11:00', fermeture: '19:30', texte: '11h00 – 19h30' },
-    { jour: 'Mercredi', index: 3, ferme: false, ouverture: '11:00', fermeture: '19:30', texte: '11h00 – 19h30' },
-    { jour: 'Jeudi', index: 4, ferme: false, ouverture: '11:00', fermeture: '19:30', texte: '11h00 – 19h30' },
-    { jour: 'Vendredi', index: 5, ferme: false, ouverture: '11:00', fermeture: '20:00', texte: '11h00 – 20h00' },
-    { jour: 'Samedi', index: 6, ferme: false, ouverture: '10:00', fermeture: '19:00', texte: '10h00 – 19h00' },
+    { jour: 'Lundi', index: 1, ferme: false, ouverture: '08:00', fermeture: '20:00', texte: '08h00 – 20h00' },
+    { jour: 'Mardi', index: 2, ferme: false, ouverture: '08:00', fermeture: '20:00', texte: '08h00 – 20h00' },
+    { jour: 'Mercredi', index: 3, ferme: false, ouverture: '08:00', fermeture: '20:00', texte: '08h00 – 20h00' },
+    { jour: 'Jeudi', index: 4, ferme: false, ouverture: '08:00', fermeture: '20:00', texte: '08h00 – 20h00' },
+    { jour: 'Vendredi', index: 5, ferme: false, ouverture: '08:00', fermeture: '20:00', texte: '08h00 – 20h00' },
+    { jour: 'Samedi', index: 6, ferme: false, ouverture: '08:00', fermeture: '20:00', texte: '08h00 – 20h00' },
     { jour: 'Dimanche', index: 0, ferme: true, ouverture: null, fermeture: null, texte: 'Fermé' }
   ]
 };
@@ -44,7 +44,7 @@ const CATALOGUE_MAISON = [
     slot: 'bas',
     silhouetteType: 'jogger',
     categorie: 'Joggers',
-    prixCents: 4900,
+    prixFcfa: 15000,
     couleurs: ['Noir encre'],
     couleurHex: '#1C1C20',
     taillesDispo: ['S', 'M', 'L', 'XL'],
@@ -67,7 +67,7 @@ const CATALOGUE_MAISON = [
     slot: 'bas',
     silhouetteType: 'jogger',
     categorie: 'Joggers',
-    prixCents: 5500,
+    prixFcfa: 18000,
     couleurs: ['Gris anthracite'],
     couleurHex: '#46484E',
     taillesDispo: ['M', 'L', 'XL'],
@@ -90,7 +90,7 @@ const CATALOGUE_MAISON = [
     slot: 'bas',
     silhouetteType: 'baggy',
     categorie: 'Baggies',
-    prixCents: 6200,
+    prixFcfa: 20000,
     couleurs: ['Denim brut'],
     couleurHex: '#252E3C',
     taillesDispo: ['S', 'M', 'L'],
@@ -113,7 +113,7 @@ const CATALOGUE_MAISON = [
     slot: 'bas',
     silhouetteType: 'baggy',
     categorie: 'Baggies',
-    prixCents: 5900,
+    prixFcfa: 18500,
     couleurs: ['Kaki'],
     couleurHex: '#454D3D',
     taillesDispo: ['M', 'L', 'XL', 'XXL'],
@@ -136,7 +136,7 @@ const CATALOGUE_MAISON = [
     slot: 'haut',
     silhouetteType: 'ensemble',
     categorie: 'Survêtements',
-    prixCents: 12000,
+    prixFcfa: 35000,
     couleurs: ['Noir / Crème'],
     couleurHex: '#19191D',
     taillesDispo: ['S', 'M', 'L', 'XL'],
@@ -159,7 +159,7 @@ const CATALOGUE_MAISON = [
     slot: 'haut',
     silhouetteType: 'ensemble',
     categorie: 'Survêtements',
-    prixCents: 11000,
+    prixFcfa: 32000,
     couleurs: ['Gris chiné'],
     couleurHex: '#6D6F73',
     taillesDispo: ['M', 'L'],
@@ -182,7 +182,7 @@ const CATALOGUE_MAISON = [
     slot: 'haut',
     silhouetteType: 'body',
     categorie: 'Bodys',
-    prixCents: 3900,
+    prixFcfa: 10000,
     couleurs: ['Noir'],
     couleurHex: '#18181B',
     taillesDispo: ['XS', 'S', 'M', 'L'],
@@ -205,7 +205,7 @@ const CATALOGUE_MAISON = [
     slot: 'haut',
     silhouetteType: 'body',
     categorie: 'Bodys',
-    prixCents: 4200,
+    prixFcfa: 12000,
     couleurs: ['Crème'],
     couleurHex: '#EFE9DD',
     taillesDispo: ['S', 'M'],
@@ -235,7 +235,7 @@ const CURIOSITES_MAISON = [
     nom: 'Casquette 5 panneaux — noir',
     slot: 'accessoire',
     silhouetteType: 'casquette',
-    prixCents: 2500,
+    prixFcfa: 7500,
     couleurs: ['Noir'],
     taillesDispo: ['TU'],
     stock: 'en_stock',
@@ -251,7 +251,7 @@ const CURIOSITES_MAISON = [
     nom: 'Chaussettes crew — pack 3 paires',
     slot: 'accessoire',
     silhouetteType: 'chaussettes',
-    prixCents: 1800,
+    prixFcfa: 5000,
     couleurs: ['Noir, Crème & Gris'],
     taillesDispo: ['TU'],
     stock: 'en_stock',
@@ -267,18 +267,19 @@ const CURIOSITES_MAISON = [
     nom: 'Headband brodé — noir',
     slot: 'accessoire',
     silhouetteType: 'headband',
-    prixCents: 1500,
+    prixFcfa: 4000,
     couleurs: ['Noir'],
     taillesDispo: ['TU'],
     stock: 'rupture',
     photo: 'img/curiosite-headband.webp',
     matiere: 'Maille extensible brodée champagne/ton sur ton',
-    description: 'EXEMPLE — Réassort annoncé chaque mercredi à 11h30.'
+    description: 'EXEMPLE — Réassort annoncé chaque mercredi dès 08h00.'
   }
 ];
 
 /* ---------- Helpers ---------- */
-const eur = (cents) => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+const fcfa = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+const prixPiece = (p) => p.prixFcfa ?? p.prixCents ?? 0;
 const STOCK_TEXTE = {
   en_stock: 'En boutique',
   dernieres_tailles: 'Dernières tailles',
@@ -302,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function lireHeureBoutique() {
     try {
       const fmt = new Intl.DateTimeFormat('fr-FR', {
-        timeZone: 'Europe/Paris',
+        timeZone: 'Africa/Porto-Novo',
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
@@ -329,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function calculerStatutOuverture() {
     if (new URLSearchParams(window.location.search).get('preview') === 'ferme') {
-      return { ouvert: false, jourIndex: lireHeureBoutique().dayIdx, detail: 'demain à 11h00' };
+      return { ouvert: false, jourIndex: lireHeureBoutique().dayIdx, detail: 'demain à 08h00' };
     }
     const { dayIdx, minutes } = lireHeureBoutique();
     const auj = BOUTIQUE_MAISON.horaires.find((x) => x.index === dayIdx);
@@ -511,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '<span class="look-dispo">' + (STOCK_TEXTE[p.stock] || 'En boutique') + '</span>' +
           '</div>' +
           '<h3>' + p.nom + '</h3>' +
-          '<p class="look-prix prix-fin">' + eur(p.prixCents) + '</p>' +
+          '<p class="look-prix prix-fin">' + fcfa(prixPiece(p)) + '</p>' +
           '<p>' + p.description + '</p>' +
           '<dl class="fiche-matiere">' +
             '<div><dt>Composition</dt><dd>' + p.matiere.composition + '</dd></div>' +
@@ -656,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
               '<span class="piece-carte__nom">' + p.nom + '</span>' +
               '<span class="piece-carte__meta">' + (p.stock === 'rupture' ? 'Réassort mercredi' : p.taillesDispo.join(' · ')) + '</span>' +
             '</span>' +
-            '<span class="piece-carte__prix">' + eur(p.prixCents) + '</span>';
+            '<span class="piece-carte__prix">' + fcfa(prixPiece(p)) + '</span>';
 
           btn.addEventListener('click', () => selectionnerPieceSalon(p));
           btn.addEventListener('dragstart', (e) => {
@@ -743,11 +744,11 @@ document.addEventListener('DOMContentLoaded', () => {
             '<div class="salon-slot__entete"><span class="salon-slot__type">' + label + '</span></div>' +
             '<span class="salon-slot__nom">Aucune pièce sélectionnée</span>';
         } else {
-          total += etat.piece.prixCents;
+          total += prixPiece(etat.piece);
           div.innerHTML =
             '<div class="salon-slot__entete">' +
               '<span class="salon-slot__type">' + label + '</span>' +
-              '<span class="prix-fin">' + eur(etat.piece.prixCents) + '</span>' +
+              '<span class="prix-fin">' + fcfa(prixPiece(etat.piece)) + '</span>' +
             '</div>' +
             '<span class="salon-slot__nom">' + etat.piece.nom + '</span>' +
             '<div class="salon-slot__controles">' +
@@ -771,7 +772,7 @@ document.addEventListener('DOMContentLoaded', () => {
         slotsBox.appendChild(div);
       });
 
-      totalPrixEl.textContent = eur(total);
+      totalPrixEl.textContent = fcfa(total);
       majLienReservation();
     }
 
@@ -784,9 +785,9 @@ document.addEventListener('DOMContentLoaded', () => {
         apercuWhatsapp.textContent = 'Sélectionnez au moins une pièce pour composer votre tenue.';
         return;
       }
-      const total = selectionnees.reduce((s, x) => s + x.piece.prixCents, 0);
+      const total = selectionnees.reduce((s, x) => s + prixPiece(x.piece), 0);
       const details = selectionnees.map((x) => '• ' + x.piece.nom + ' — taille ' + x.taille + ' (' + x.couleur + ')').join('\n');
-      const message = 'Bonjour ! Je souhaite réserver cette tenue composée au salon :\n' + details + '\nTotal indicatif : ' + eur(total);
+      const message = 'Bonjour ! Je souhaite réserver cette tenue composée au salon :\n' + details + '\nTotal indicatif : ' + fcfa(total);
       btnReserverTenue.href = waHref(message);
       btnReserverTenue.dataset.message = message;
       apercuWhatsapp.textContent = estWhatsappConfigure()
@@ -865,7 +866,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '</button>' +
         '<div class="tiroir-plateau" id="' + idPlateau + '" data-ambiance="' + c.ambiance + '"' + (ouvertDefaut ? '' : ' hidden') + '>' +
           '<img class="tiroir-plateau__img" src="' + c.photo + '" alt="' + c.nom + '" width="560" height="560" loading="lazy">' +
-          '<p class="prix-fin">' + eur(c.prixCents) + ' · ' + (STOCK_TEXTE[c.stock] || 'En boutique') + '</p>' +
+          '<p class="prix-fin">' + fcfa(prixPiece(c)) + ' · ' + (STOCK_TEXTE[c.stock] || 'En boutique') + '</p>' +
           '<p class="tiroir-plateau__desc">' + c.description + ' (' + c.matiere + ')</p>' +
           '<div class="tiroir-plateau__actions">' +
             (c.stock !== 'rupture'
@@ -903,7 +904,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const coordList = document.getElementById('footer-coordonnees');
     coordList.innerHTML =
       '<li>Adresse : ' + BOUTIQUE_MAISON.adresse + '</li>' +
-      '<li>WhatsApp : <a href="' + waHref('Bonjour !') + '">' + BOUTIQUE_MAISON.whatsapp + '</a></li>' +
+      '<li>WhatsApp : <a href="' + waHref('Bonjour !') + '">+' + BOUTIQUE_MAISON.whatsapp + '</a></li>' +
       '<li>Téléphone : ' + BOUTIQUE_MAISON.telephoneAffiche + '</li>' +
       '<li>E-mail : <a href="mailto:' + BOUTIQUE_MAISON.email + '">' + BOUTIQUE_MAISON.email + '</a></li>';
 
@@ -918,7 +919,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const resList = document.getElementById('footer-reseaux');
     BOUTIQUE_MAISON.reseaux.forEach((r) => {
       const li = document.createElement('li');
-      li.innerHTML = r.nom + ' : <a href="' + r.url + '">' + r.label + '</a>';
+      li.innerHTML = r.url
+        ? r.nom + ' : <a href="' + r.url + '" target="_blank" rel="noopener">' + r.label + '</a>'
+        : r.nom + ' : ' + r.label;
       resList.appendChild(li);
     });
   }

@@ -1,36 +1,36 @@
 {
-  "_commentaire": "★ FICHIER MAÎTRE DE LA BOUTIQUE — modifiable via /admin (Decap CMS) ou à la main. Les champs [À COMPLÉTER] DOIVENT être remplis avant mise en ligne. Toute valeur incorrecte ici se propage partout sur le site (build Netlify).",
-  "nom": "Tenue de Rue",
-  "ville": "[À COMPLÉTER — ville, ex. Lyon]",
+  "_commentaire": "★ FICHIER MAÎTRE DE LA BOUTIQUE — modifiable via /admin (Decap CMS) ou à la main.",
+  "nom": "Chic Trend",
+  "ville": "Cotonou, Bénin",
   "baseline": "La rue en stock.",
-  "domaine_public": "https://www.tenue-de-rue.fr",
+  "domaine_public": "https://chic-trend.netlify.app",
 
   "contact": {
-    "telephone_affiche": "[À COMPLÉTER — ex. 04 78 00 00 00]",
-    "telephone_international": "[À COMPLÉTER — ex. +33478000000]",
-    "whatsapp": "[À COMPLÉTER — wa.me sans + ni espaces, ex. 33612345678]",
-    "email": "[À COMPLÉTER — ex. contact@tenue-de-rue.fr]",
-    "instagram": "[À COMPLÉTER — @handle, ex. tenue.de.rue]",
-    "adresse_ligne1": "[À COMPLÉTER — 12 rue Exemple]",
-    "adresse_ligne2": "",
-    "code_postal": "[À COMPLÉTER — ex. 69001]",
-    "adresse_ville": "[À COMPLÉTER — ex. Lyon]",
-    "maps_url": "[À COMPLÉTER — lien Google Maps court, ex. https://maps.app.goo.gl/xxxx]",
-    "google_business_url": "[À COMPLÉTER — fiche Google Business Profile]"
+    "telephone_affiche": "01 51 54 64 51",
+    "telephone_international": "+2290151546451",
+    "whatsapp": "2290167688994",
+    "email": "mourtadorayilerou53@gmail.com",
+    "instagram": "Chic Trend",
+    "adresse_ligne1": "Nouveau Marché de Missèbo",
+    "adresse_ligne2": "Akpakpa PK3",
+    "code_postal": "",
+    "adresse_ville": "Cotonou, Bénin",
+    "maps_url": "",
+    "google_business_url": ""
   },
 
   "horaires": [
-    { "jours": "Lundi", "heures": "Fermé", "ferme": true },
-    { "jours": "Mardi", "heures": "11h00 – 19h30", "ferme": false },
-    { "jours": "Mercredi", "heures": "11h00 – 19h30", "ferme": false },
-    { "jours": "Jeudi", "heures": "11h00 – 19h30", "ferme": false },
-    { "jours": "Vendredi", "heures": "11h00 – 20h00", "ferme": false },
-    { "jours": "Samedi", "heures": "10h00 – 19h00", "ferme": false },
+    { "jours": "Lundi", "heures": "08h00 – 20h00", "ferme": false },
+    { "jours": "Mardi", "heures": "08h00 – 20h00", "ferme": false },
+    { "jours": "Mercredi", "heures": "08h00 – 20h00", "ferme": false },
+    { "jours": "Jeudi", "heures": "08h00 – 20h00", "ferme": false },
+    { "jours": "Vendredi", "heures": "08h00 – 20h00", "ferme": false },
+    { "jours": "Samedi", "heures": "08h00 – 20h00", "ferme": false },
     { "jours": "Dimanche", "heures": "Fermé", "ferme": true }
   ],
 
   "annonce_drop": "Drop chaque mercredi — nouvelles pièces, stock limité en boutique",
-  "stock_maj": "2026-11-12",
+  "stock_maj": "2026-11-28",
   "delai_retrait_h": 48,
   "delai_reponse_whatsapp": "moins de 15 minutes en journée",
 
@@ -40,21 +40,23 @@
   },
 
   "legal": {
-    "editeur_nom": "[À COMPLÉTER — raison sociale ou nom du patron]",
-    "editeur_statut": "[À COMPLÉTER — ex. SASU au capital de… / Entreprise individuelle]",
-    "editeur_siret": "[À COMPLÉTER — 14 chiffres]",
-    "editeur_rcs": "[À COMPLÉTER — RCS ville + numéro, ou « Non immatriculée »]",
-    "editeur_ape": "[À COMPLÉTER — code APE/NAF, ex. 47.71Z]",
-    "editeur_adresse": "[À COMPLÉTER — adresse de l'éditeur si différente de la boutique]",
-    "editeur_tva": "[À COMPLÉTER — TVA intracommunautaire si applicable, sinon supprimer la ligne]",
-    "directeur_publication": "[À COMPLÉTER — nom du directeur de la publication]",
+    "editeur_nom": "Chic Trend",
+    "editeur_statut": "Boutique de prêt-à-porter et streetwear (Bénin)",
+    "editeur_siret": "Non renseigné",
+    "editeur_rcs": "Non renseigné",
+    "editeur_ape": "Commerce de détail d'habillement",
+    "editeur_adresse": "Nouveau Marché de Missèbo, Akpakpa PK3, Cotonou, Bénin",
+    "editeur_tva": "Non applicable",
+    "directeur_publication": "Mourtador Ayilerou",
     "hebergeur_nom": "Netlify, Inc.",
     "hebergeur_adresse": "512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis",
     "hebergeur_site": "https://www.netlify.com",
-    "email_legal": "[À COMPLÉTER — ex. contact@tenue-de-rue.fr]"
+    "email_legal": "mourtadorayilerou53@gmail.com"
   },
 
   "social": {
-    "instagram_url": "[À COMPLÉTER — https://www.instagram.com/tenue.de.rue/]"
+    "instagram_url": "",
+    "facebook": "Chic Trend",
+    "tiktok": "Mourtador Ayilerou"
   }
 }

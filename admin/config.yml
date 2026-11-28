@@ -1,5 +1,5 @@
 # ============================================================
-#  Console Decap CMS — Tenue de Rue
+#  Console Decap CMS — Chic Trend
 #  Backend : git-gateway (Netlify Identity + Git Gateway)
 #  Le patron enregistre depuis /admin → commit sur main →
 #  Netlify REBUILD + re-valide. Un build invalide = PAS de mise
@@ -30,22 +30,22 @@ collections:
           - { label: "Nom de la boutique", name: nom, widget: string }
           - { label: "Ville", name: ville, widget: string, hint: "Affichée sur l'accueil et dans le titre du site. Ex. Lyon" }
           - { label: "Baseline", name: baseline, widget: string, hint: "La petite phrase sous le logo. Ex. La rue en stock." }
-          - { label: "Domaine public (https, sans / final)", name: domaine_public, widget: string, hint: "Ex. https://www.tenue-de-rue.fr — utilisé pour le canonical, le sitemap et les OG." }
+          - { label: "Domaine public (https, sans / final)", name: domaine_public, widget: string, hint: "Ex. https://chic-trend.netlify.app — utilisé pour le canonical, le sitemap et les OG." }
           - { label: "Note interne", name: _commentaire, widget: text, required: false, hint: "Note pour la boutique. Non affichée sur le site." }
           - label: "Contact & accès"
             name: contact
             widget: object
             fields:
-              - { label: "Téléphone (tel-affiche)", name: telephone_affiche, widget: string, hint: "Affiché tel quel. Ex. 04 78 00 00 00" }
-              - { label: "Téléphone international (lien tel:)", name: telephone_international, widget: string, hint: "Ex. +33478000000 — sans espaces" }
-              - { label: "WhatsApp (wa.me, SANS + ni espaces)", name: whatsapp, widget: string, pattern: ["^[0-9]{10,15}$", "Uniquement les chiffres — ex. 33612345678"], hint: "Le numéro utilisé par wa.me. Ex. 33612345678" }
+              - { label: "Téléphone (tel-affiche)", name: telephone_affiche, widget: string, hint: "Affiché tel quel. Ex. 01 51 54 64 51" }
+              - { label: "Téléphone international (lien tel:)", name: telephone_international, widget: string, hint: "Ex. +2290151546451 — sans espaces" }
+              - { label: "WhatsApp (wa.me, SANS + ni espaces)", name: whatsapp, widget: string, pattern: ["^[0-9]{10,15}$", "Uniquement les chiffres — ex. 2290167688994"], hint: "Le numéro utilisé par wa.me. Ex. 2290167688994" }
               - { label: "Email public", name: email, widget: string }
-              - { label: "Instagram (sans le @)", name: instagram, widget: string }
+              - { label: "Instagram (nom ou @handle)", name: instagram, widget: string, required: false }
               - { label: "Adresse ligne 1", name: adresse_ligne1, widget: string }
-              - { label: "Adresse ligne 2", name: adresse_ligne2, widget: string, required: false }
-              - { label: "Code postal", name: code_postal, widget: string }
-              - { label: "Cachet ville", name: adresse_ville, widget: string }
-              - { label: "Lien Google Maps (lien court officiel)", name: maps_url, widget: string, hint: "Créé depuis Google Maps → Partager → Copier le lien" }
+              - { label: "Adresse ligne 2 (quartier)", name: adresse_ligne2, widget: string, required: false }
+              - { label: "Code postal (facultatif)", name: code_postal, widget: string, required: false }
+              - { label: "Ville / Pays", name: adresse_ville, widget: string }
+              - { label: "Lien Google Maps (lien court officiel)", name: maps_url, widget: string, required: false, hint: "Créé depuis Google Maps → Partager → Copier le lien" }
               - { label: "Lien fiche Google Business Profile", name: google_business_url, widget: string, required: false }
           - label: "Horaires (7 jours)"
             name: horaires
@@ -70,13 +70,13 @@ collections:
             widget: object
             fields:
               - { label: "Raison sociale / nom", name: editeur_nom, widget: string }
-              - { label: "Statut & capital", name: editeur_statut, widget: string }
-              - { label: "SIRET (14 chiffres)", name: editeur_siret, widget: string, pattern: ["^([0-9]\\s*){14}$", "14 chiffres attendus"] }
-              - { label: "RCS (ville + numéro)", name: editeur_rcs, widget: string, required: false }
-              - { label: "Code APE / NAF", name: editeur_ape, widget: string, required: false, hint: "Ex. 47.71Z (commerce de détail d'habillement)" }
+              - { label: "Statut", name: editeur_statut, widget: string }
+              - { label: "IFU (facultatif)", name: editeur_siret, widget: string, required: false }
+              - { label: "RCCM (facultatif)", name: editeur_rcs, widget: string, required: false }
+              - { label: "Activité / secteur", name: editeur_ape, widget: string, required: false }
               - { label: "Adresse éditeur", name: editeur_adresse, widget: string }
-              - { label: "TVA intracommunautaire", name: editeur_tva, widget: string, required: false, hint: "Supprime la ligne du site si non applicable (voir mentions-legales.html)" }
-              - { label: "Directeur de la publication", name: directeur_publication, widget: string }
+              - { label: "TVA (facultatif)", name: editeur_tva, widget: string, required: false }
+              - { label: "Responsable / directeur de la publication", name: directeur_publication, widget: string }
               - { label: "Hébergeur", name: hebergeur_nom, widget: string }
               - { label: "Adresse hébergeur", name: hebergeur_adresse, widget: string }
               - { label: "Site hébergeur", name: hebergeur_site, widget: string }
@@ -85,7 +85,9 @@ collections:
             name: social
             widget: object
             fields:
-              - { label: "Instagram (URL complète)", name: instagram_url, widget: string, hint: "Ex. https://www.instagram.com/tenue.de.rue/" }
+              - { label: "Instagram (URL complète)", name: instagram_url, widget: string, required: false, hint: "Ex. https://www.instagram.com/..." }
+              - { label: "Facebook (nom ou URL)", name: facebook, widget: string, required: false }
+              - { label: "TikTok (nom ou URL)", name: tiktok, widget: string, required: false }
 
   # ---------- 2. Catalogue ----------
   - name: catalogue
@@ -105,7 +107,7 @@ collections:
               - { label: "ID (slug unique)", name: id, widget: string, hint: "ex. jogger-cargo-noir — utilisé dans l'URL de la fiche. Lettres, chiffres et tirets. Ne jamais le modifier après publication.", pattern: ["^[A-Za-z0-9-]+$", "Slug attendu : lettres, chiffres et tirets"] }
               - { label: "Nom affiché", name: nom, widget: string }
               - { label: "Catégorie", name: categorie, widget: select, options: ["Joggers", "Baggies", "Survêtements", "Bodys", "Accessoires"] }
-              - { label: "Prix (en centimes)", name: prix_cents, widget: number, value_type: int, min: 1, hint: "49,00 € = 4900. Toujours un entier." }
+              - { label: "Prix (en FCFA)", name: prix_fcfa, widget: number, value_type: int, min: 1, hint: "Ex. 15000 pour 15 000 FCFA. Toujours un entier." }
               - label: "Couleurs"
                 name: couleurs
                 widget: list

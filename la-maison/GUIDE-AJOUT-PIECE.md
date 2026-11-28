@@ -11,9 +11,9 @@ Ce dossier (`la-maison/`) contient un site statique 100 % autonome :
 ## 1. Compléter vos coordonnées réelles
 
 Ouvrez `main.js` et modifiez l'objet `BOUTIQUE_MAISON` (lignes 11 à 32) :
-- `quartierVille` : ex. `'Croix-Rousse · Lyon'`
+- `quartierVille` : ex. `'Akpakpa PK3 · Cotonou, Bénin'`
 - `adresse`, `telephoneAffiche`, `email`, `reseaux`
-- `whatsapp` : uniquement les chiffres au format international sans `+` ni espaces (ex. `'33612345678'`)
+- `whatsapp` : uniquement les chiffres au format international sans `+` ni espaces (ex. `'2290167688994'`)
 - `horaires` : le site met à jour automatiquement le badge *Ouverte / Fermée* et referme le rideau à moitié hors horaires (ajoutez `?preview=ferme` à l'URL pour tester l'état fermé à tout moment).
 
 ---
@@ -33,7 +33,7 @@ Ouvrez `main.js` et modifiez l'objet `BOUTIQUE_MAISON` (lignes 11 à 32) :
   slot: 'haut',                     // 'haut' | 'bas' | 'accessoire'
   silhouetteType: 'ensemble',       // 'body' | 'ensemble' | 'jogger' | 'baggy'
   categorie: 'Vestes',              // Nom de catégorie (libre)
-  prixCents: 8900,                  // Prix en centimes : 8900 = 89,00 €
+  prixFcfa: 25000,                  // Prix en FCFA (entier) : 25000 = 25 000 FCFA
   couleurs: ['Sable', 'Noir'],
   couleurHex: '#D8CBB8',            // Couleur affichée sur la silhouette du salon
   taillesDispo: ['S', 'M', 'L'],
@@ -69,7 +69,7 @@ La pièce apparaît aussitôt dans le **Défilé horizontal**, avec son fond pod
   nom: 'Besace souple — cuir grainé',
   slot: 'accessoire',
   silhouetteType: 'casquette',        // ou ajoutez un tracé SVG dans dessinerSilhouette()
-  prixCents: 9500,
+  prixFcfa: 15000,
   couleurs: ['Cognac'],
   taillesDispo: ['TU'],
   stock: 'en_stock',

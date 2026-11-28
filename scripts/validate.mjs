@@ -19,7 +19,7 @@ const err = (msg) => errors.push(msg);
 const warn = (msg) => warnings.push(msg);
 const DEV = process.argv.includes('--dev'); // local : placeholders = avertissement ; CI/Netlify : bloquant
 
-console.log('\nValidation du site Tenue de Rue\n==============================');
+console.log('\nValidation du site Chic Trend\n==============================');
 
 if (!existsSync(DIST)) {
   err('_dist/ absent — lancez npm run build');
@@ -45,7 +45,8 @@ for (const [i, p] of P.entries()) {
   ids.add(p.id);
   if (!p.nom || p.nom.length < 3) err(at + ' : nom manquant');
   if (!CATS.includes(p.categorie)) err(at + ' : categorie inconnue « ' + p.categorie + ' » (attendu : ' + CATS.join(', ') + ')');
-  if (!Number.isInteger(p.prix_cents) || p.prix_cents <= 0) err(at + ' : prix_cents doit être un entier > 0 (4900 = 49,00 €)');
+  const prix = p.prix_fcfa ?? p.prix_cents;
+  if (!Number.isInteger(prix) || prix <= 0) err(at + ' : prix_fcfa doit être un entier > 0 (ex. 15000 = 15 000 FCFA)');
   if (!Array.isArray(p.tailles_dispo) || p.tailles_dispo.length === 0) err(at + ' : tailles_dispo vide');
   if (!Array.isArray(p.couleurs) || p.couleurs.length === 0) err(at + ' : couleurs vide');
   if (!STOCKS.includes(p.stock)) err(at + ' : stock inconnu « ' + p.stock + ' »');

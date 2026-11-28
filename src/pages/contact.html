@@ -1,4 +1,4 @@
-<!-- @meta title="Contact — Tenue de Rue, WhatsApp direct avec la boutique" description="La boutique Tenue de Rue répond en journée sur WhatsApp : disponibilité, tailles, retrait. Téléphone, email, Instagram et formulaire." canonical="/contact.html" page="contact" pagejs="forms.js" og_title="Contact — Tenue de Rue" og_description="Réponse rapide sur WhatsApp, en journée." -->
+<!-- @meta title="Contact — Chic Trend, WhatsApp direct avec la boutique" description="La boutique Chic Trend répond en journée sur WhatsApp : disponibilité, tailles, retrait. Téléphone, email, réseaux et formulaire." canonical="/contact.html" page="contact" pagejs="forms.js" og_title="Contact — Chic Trend" og_description="Réponse rapide sur WhatsApp, en journée." -->
 {{> head}}
 {{> header}}
 
@@ -19,8 +19,8 @@
         <ul class="footer-list u-mt-4">
           <li>Téléphone : <a href="tel:{{TEL_INT}}">{{TEL_AFFICHE}}</a></li>
           <li>Email : <a href="mailto:{{EMAIL}}">{{EMAIL_DISPLAY}}</a></li>
-          <li>Instagram : <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">@{{INSTAGRAM_HANDLE}}</a></li>
-          <li>Adresse : {{ADRESSE_L1}}, {{CP}} {{VILLE}} — <a href="{{MAPS_URL}}" target="_blank" rel="noopener">Google Maps</a></li>
+          {{INSTA_LI_CONTACT}}
+          <li>Adresse : {{ADRESSE_LIGNE}}{{MAPS_INLINE_CONTACT}}</li>
         </ul>
         <p class="stock-ligne__date u-mt-4">Pas de réponse immédiate ? On est probablement sous le portant au milieu de la boutique — on rappelle dès que possible.</p>
       </div>
@@ -36,7 +36,7 @@
         </div>
         <div class="champ u-mt-4">
           <label for="c-tel">Téléphone ou email <span class="req" aria-hidden="true">*</span></label>
-          <input id="c-tel" name="rappel" type="text" required maxlength="80" autocomplete="tel" placeholder="06… ou ton@email.fr">
+          <input id="c-tel" name="rappel" type="text" required maxlength="80" autocomplete="tel" placeholder="01… ou votre@email.com">
           <p class="champ__erreur">Comment te recontacter ?</p>
         </div>
         <div class="champ u-mt-4">

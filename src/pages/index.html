@@ -1,9 +1,9 @@
-<!-- @meta title="Tenue de Rue — Boutique streetwear à {{VILLE_H1}} | Joggers, baggies, survêtements" description="Boutique streetwear à {{VILLE_H1}} : joggers, baggies, survêtements, bodys. Vraie disponibilité en boutique — réserve en 1 tap via WhatsApp, retrait sous 48 h. Drop chaque mercredi." canonical="/" page="accueil" pagejs="accueil.js" og_title="Tenue de Rue — La rue en stock." og_description="La sélection streetwear en boutique : stock réel, réservation WhatsApp, retrait en boutique sous 48 h." -->
+<!-- @meta title="Chic Trend — Boutique streetwear à {{VILLE_H1}} | Joggers, baggies, survêtements" description="Boutique streetwear à {{VILLE_H1}} : joggers, baggies, survêtements, bodys. Vraie disponibilité en boutique — réserve en 1 tap via WhatsApp, retrait sous 48 h. Drop chaque mercredi." canonical="/" page="accueil" pagejs="accueil.js" og_title="Chic Trend — La rue en stock." og_description="La sélection streetwear en boutique : stock réel, réservation WhatsApp, retrait en boutique sous 48 h." -->
 {{> head}}
 {{> header}}
 
 <!-- ===== HERO : vidéo muette en boucle, affiche en priorité ===== -->
-<section class="hero" aria-label="Tenue de Rue — boutique streetwear">
+<section class="hero" aria-label="Chic Trend — boutique streetwear">
   <img class="hero__poster" src="assets/img/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" aria-hidden="true">
   <video class="hero__media" muted playsinline loop preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
     <source src="assets/video/hero.webm" type="video/webm">
@@ -88,7 +88,7 @@
         <p class="kicker">Preuve, pas promesse</p>
         <h2 id="titres-vu">Vu à la boutique</h2>
       </div>
-      <a class="section__link" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">@{{INSTAGRAM_HANDLE}} →</a>
+      {{INSTA_LINK_VU}}
     </div>
     <div class="vu-grid">
       <figure class="vu-item"><img src="assets/img/vu-1.jpg" alt="EXEMPLE — Façade de la boutique, enseigne sur rue commerçante" width="480" height="480" loading="lazy" decoding="async"></figure>
@@ -96,7 +96,7 @@
       <figure class="vu-item"><img src="assets/img/vu-3.jpg" alt="EXEMPLE — Détail broderie sur un survêtement noir" width="480" height="480" loading="lazy" decoding="async"></figure>
       <figure class="vu-item"><img src="assets/img/vu-4.jpg" alt="EXEMPLE — Le comptoir et les casquettes en présentoir" width="480" height="480" loading="lazy" decoding="async"></figure>
     </div>
-    <p class="stock-ligne__date u-mt-3">EXEMPLE — Photos de la boutique à remplacer par de vraies prises de vue (voir checklist README).</p>
+    <p class="stock-ligne__date u-mt-3">Visuels de démonstration — les photos réelles de la boutique arrivent prochainement.</p>
   </div>
 </section>
 
@@ -107,7 +107,7 @@
       <div class="panel-split__texte">
         <p class="kicker">Le rituel</p>
         <h2 id="titres-drops">Chaque mercredi,<br>un drop.</h2>
-        <p class="u-text-2 u-mt-4">De nouvelles pièces déposées en boutique chaque mercredi dès 11h30. Réassorts limités, taillés au compte-goutte — les pièces partent, elles ne reviennent pas.</p>
+        <p class="u-text-2 u-mt-4">De nouvelles pièces déposées en boutique chaque mercredi dès l'ouverture (08h00). Réassorts limités, taillés au compte-goutte — les pièces partent, elles ne reviennent pas.</p>
         <p class="stock-ligne__date u-mt-3">En boutique uniquement · Pas de restock en ligne · Le meilleur moyen d'être prévenu·e : WhatsApp.</p>
       </div>
       <a class="btn btn--accent" href="https://wa.me/{{WHATSAPP}}?text=Bonjour%20!%20Pr%C3%A9venez-moi%20du%20drop%20du%20mercredi">Être prévenu·e du drop</a>
@@ -115,24 +115,22 @@
   </div>
 </section>
 
-<!-- ===== INSTAGRAM + GOOGLE MAPS ===== -->
+<!-- ===== RÉSEAUX + ADRESSE ===== -->
 <section class="section" aria-labelledby="titres-nous-trouver">
   <div class="container">
     <div class="info-grid">
       <div class="info-panel">
-        <p class="kicker">Instagram</p>
+        <p class="kicker">Réseaux</p>
         <h2 id="titres-nous-trouver">Le drop<br>en avant-première.</h2>
-        <p class="u-text-2 u-mt-4">Les pièces arrivent d'abord sur le compte — les disponibilités et les tailles partantes y sont postées en temps réel le mercredi matin.</p>
-        <a class="btn btn--ghost u-mt-5" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">Ouvrir @{{INSTAGRAM_HANDLE}}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/></svg>
-        </a>
+        <p class="u-text-2 u-mt-4">Les nouveautés et les tailles disponibles sont partagées en temps réel sur nos réseaux et via WhatsApp.</p>
+        {{INSTA_CTA_INDEX}}
       </div>
       <div class="info-panel">
         <p class="kicker">La boutique</p>
         <h2>Nous trouver.</h2>
-        <p class="u-mt-4"><strong>{{ADRESSE_L1}}</strong><br>{{CP}} {{VILLE}}</p>
+        <p class="u-mt-4">{{ADRESSE_BLOC}}</p>
         <p class="u-mt-3"><a class="btn btn--ghost btn--sm" href="tel:{{TEL_INT}}">{{TEL_AFFICHE}}</a></p>
-        <a class="section__link li-inline u-mt-4" href="{{MAPS_URL}}" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>
+        {{MAPS_LINK_INDEX}}
       </div>
     </div>
   </div>

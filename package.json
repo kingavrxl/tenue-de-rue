@@ -2,7 +2,7 @@
   "name": "tenue-de-rue",
   "version": "1.0.0",
   "private": true,
-  "description": "Site vitrine de la boutique Tenue de Rue — streetwear (joggers, baggies, survêtements, bodys). Statique, sans framework, piloté par data/produits.json et data/boutique.json.",
+  "description": "Site vitrine de la boutique Chic Trend (Cotonou, Bénin) — streetwear (joggers, baggies, survêtements, bodys). Statique, sans framework, piloté par data/produits.json et data/boutique.json.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",

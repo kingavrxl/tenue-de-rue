@@ -34,8 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ---- Texte ---- */
     nom.textContent = p.nom;
-    document.title = p.nom + ' — ' + (window.BOUTIQUE && window.BOUTIQUE.nom ? window.BOUTIQUE.nom : 'Tenue de Rue');
-    prix.textContent = window.TDR.eur(p.prix_cents);
+    document.title = p.nom + ' — ' + (window.BOUTIQUE && window.BOUTIQUE.nom ? window.BOUTIQUE.nom : 'Chic Trend');
+    prix.textContent = window.TDR.fcfa(p.prix_fcfa ?? p.prix_cents ?? 0);
     description.textContent = p.description || '';
 
     /* ---- Galerie (remplace le pré-rendu statique par la version interactive) ---- */

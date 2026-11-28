@@ -1,4 +1,4 @@
-<!-- @meta title="La Boutique — Tenue de Rue à {{VILLE_H1}}" description="Adresse, horaires d'ouverture, téléphone et photos de la boutique Tenue de Rue : streetwear en stock à {{VILLE_H1}}." canonical="/boutique.html" page="boutique" og_title="La Boutique — Tenue de Rue" og_description="Adresse, horaires, téléphone. En stock, en vrai, à côté de chez toi." -->
+<!-- @meta title="La Boutique — Chic Trend à {{VILLE_H1}}" description="Adresse, horaires d'ouverture, téléphone et photos de la boutique Chic Trend : streetwear en stock à {{VILLE_H1}}." canonical="/boutique.html" page="boutique" og_title="La Boutique — Chic Trend" og_description="Adresse, horaires, téléphone. En stock, en vrai, à côté de chez toi." -->
 {{> head}}
 {{> header}}
 
@@ -6,16 +6,13 @@
   <div class="container">
     <p class="kicker">Une seule adresse, pas de compte en ligne</p>
     <h1 id="titres-boutique">La Boutique</h1>
-    <p class="u-text-2 u-mt-3">Pas d'envoi, pas de compte : tu essaies, tu paies en boutique (CB, espèces, sans contact). Pièce d'identité pour tout retrait click &amp; collect.</p>
+    <p class="u-text-2 u-mt-3">Pas d'envoi, pas de compte : tu essaies, tu paies en boutique (espèces ou Mobile Money — MTN MoMo / Moov Money). Pièce d'identité pour tout retrait click &amp; collect.</p>
 
     <div class="info-grid u-mt-6">
       <div class="info-panel">
         <p class="filtre-label filtre-label--top">Adresse</p>
-        <p class="u-mt-4"><strong>{{ADRESSE_L1}}</strong><br>{{ADRESSE_L2}}<br>{{CP}} {{VILLE}}</p>
-        <a class="btn btn--ghost btn--block u-mt-5" href="{{MAPS_URL}}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          Ouvrir dans Google Maps
-        </a>
+        <p class="u-mt-4">{{ADRESSE_BLOC}}</p>
+        {{MAPS_BTN_BOUTIQUE}}
         <p class="filtre-label u-mt-6">Téléphone</p>
         <p class="u-mt-4"><a class="btn btn--ghost btn--block" href="tel:{{TEL_INT}}">{{TEL_AFFICHE}}</a></p>
         <p class="filtre-label u-mt-6">Email</p>
@@ -27,7 +24,7 @@
         <ul class="horaires">
           {{HORAIRES_LIGNES}}
         </ul>
-        <p class="stock-ligne__date u-mt-4">Fermé les jours fériés. Les drops du mercredi commencent à 11h30 précises.</p>
+        <p class="stock-ligne__date u-mt-4">Ouvert du lundi au samedi de 08h00 à 20h00. Les drops du mercredi sont en rayon dès 08h00.</p>
       </div>
     </div>
 
@@ -38,7 +35,7 @@
       <figure class="vu-item"><img src="assets/img/vu-4.jpg" alt="EXEMPLE — Le comptoir d'essayage et la caisse" width="480" height="480" loading="lazy" decoding="async"></figure>
       <figure class="vu-item"><img src="assets/img/vu-1.jpg" alt="EXEMPLE — Devanture de la boutique côté rue" width="480" height="480" loading="lazy" decoding="async"></figure>
     </div>
-    <p class="stock-ligne__date u-mt-3">EXEMPLE — photos de l'intérieur à remplacer par de vraies prises de vue (checklist shooting dans le README).</p>
+    <p class="stock-ligne__date u-mt-3">Visuels de démonstration — les photos de la boutique seront ajoutées prochainement.</p>
   </div>
 </section>
 

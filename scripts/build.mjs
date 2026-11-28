@@ -53,7 +53,7 @@ const GEN = '/* GÉNÉRÉ par scripts/build.mjs — NE PAS ÉDITER. Source : dat
 // ---------- Helpers ----------
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const eur = (cents) => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+const fcfa = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
 
 /** Lit largeur/hauteur d'un JPEG ou PNG local (fallback si format inconnu). */
 function getImageDimensions(relPath, fallbackW = 480, fallbackH = 600) {
@@ -121,20 +121,21 @@ function clothingStoreSchema(b, domain) {
     url: domain,
     telephone: b.contact?.telephone_international || b.contact?.telephone_affiche || '',
     email: b.contact?.email || '',
-    priceRange: '€€',
+    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       streetAddress: [b.contact?.adresse_ligne1, b.contact?.adresse_ligne2].filter(Boolean).join(', '),
       postalCode: b.contact?.code_postal || '',
       addressLocality: b.contact?.adresse_ville || '',
-      addressCountry: 'FR'
+      addressCountry: 'BJ'
     },
     openingHoursSpecification: specs,
-    sameAs: [b.social?.instagram_url, b.contact?.google_business_url].filter((u) => u && !u.includes('[À'))
+    sameAs: [b.social?.instagram_url, b.contact?.google_business_url].filter((u) => u && /^https?:\/\//i.test(u))
   };
 }
 
 function productSchema(p, domain) {
+  const prix = p.prix_fcfa ?? p.prix_cents ?? 0;
   const availability = p.stock === 'en_stock' ? 'https://schema.org/InStock'
     : p.stock === 'dernieres_tailles' ? 'https://schema.org/LimitedAvailability'
     : 'https://schema.org/OutOfStock';
@@ -149,8 +150,8 @@ function productSchema(p, domain) {
     offers: {
       '@type': 'Offer',
       url: domain + '/article-' + p.id + '.html',
-      price: (p.prix_cents / 100).toFixed(2),
-      priceCurrency: 'EUR',
+      price: String(Math.round(prix)),
+      priceCurrency: 'XOF',
       availability,
       seller: { '@type': 'ClothingStore', name: BOUTIQUE.nom }
     }
@@ -160,8 +161,24 @@ function productSchema(p, domain) {
 externalSchema('store.js', clothingStoreSchema(BOUTIQUE, DOMAIN));
 
 // ---------- 5. Tokens de base ----------
+const hasMaps = /^https?:\/\//i.test(BOUTIQUE.contact?.maps_url || '');
+const hasInsta = /^https?:\/\//i.test(BOUTIQUE.social?.instagram_url || '');
+const instaRaw = (BOUTIQUE.contact?.instagram || BOUTIQUE.nom || '').replace(/^@/, '');
+const instaLabel = escHtml(instaRaw);
+const instaUrlEsc = escAttr(BOUTIQUE.social?.instagram_url || '');
+const mapsUrlEsc = escAttr(BOUTIQUE.contact?.maps_url || '');
+const villeCp = [BOUTIQUE.contact?.code_postal, BOUTIQUE.contact?.adresse_ville].filter(Boolean).join(' ');
+const adresseParts = [BOUTIQUE.contact?.adresse_ligne1, BOUTIQUE.contact?.adresse_ligne2, villeCp].filter(Boolean);
+const adresseBloc = adresseParts.map((part, idx) => idx === 0 ? '<strong>' + escHtml(part) + '</strong>' : escHtml(part)).join('<br>');
+const adresseLigne = adresseParts.map(escHtml).join(', ');
+const reseauxFallback = [
+  instaRaw ? 'Instagram : <strong>' + instaLabel + '</strong>' : '',
+  BOUTIQUE.social?.facebook ? 'Facebook : <strong>' + escHtml(BOUTIQUE.social.facebook) + '</strong>' : '',
+  BOUTIQUE.social?.tiktok ? 'TikTok : <strong>' + escHtml(BOUTIQUE.social.tiktok) + '</strong>' : ''
+].filter(Boolean).join(' · ');
+
 const baseTokens = {
-  NOM: escHtml(BOUTIQUE.nom || 'Tenue de Rue'),
+  NOM: escHtml(BOUTIQUE.nom || 'Chic Trend'),
   BASELINE: escHtml(BOUTIQUE.baseline || ''),
   DOMAINE: DOMAIN,
   TEL_AFFICHE: escHtml(BOUTIQUE.contact?.telephone_affiche || ''),
@@ -169,16 +186,42 @@ const baseTokens = {
   WHATSAPP: escAttr(BOUTIQUE.contact?.whatsapp || ''),
   EMAIL: escAttr(BOUTIQUE.contact?.email || ''),
   EMAIL_DISPLAY: escHtml(BOUTIQUE.contact?.email || ''),
-  INSTAGRAM_URL: escAttr(BOUTIQUE.social?.instagram_url || ''),
-  INSTAGRAM_HANDLE: escHtml((BOUTIQUE.contact?.instagram || '').replace(/^@/, '')),
+  INSTAGRAM_URL: hasInsta ? instaUrlEsc : '',
+  INSTAGRAM_HANDLE: instaLabel,
   ADRESSE_L1: escHtml(BOUTIQUE.contact?.adresse_ligne1 || ''),
   ADRESSE_L2: escHtml(BOUTIQUE.contact?.adresse_ligne2 || ''),
   CP: escHtml(BOUTIQUE.contact?.code_postal || ''),
   VILLE: escHtml(BOUTIQUE.contact?.adresse_ville || ''),
+  ADRESSE_BLOC: adresseBloc,
+  ADRESSE_LIGNE: adresseLigne,
   VILLE_H1: escHtml(BOUTIQUE.ville || BOUTIQUE.contact?.adresse_ville || ''),
-  MAPS_URL: escAttr(BOUTIQUE.contact?.maps_url || ''),
-  GPS_URL: escAttr(BOUTIQUE.contact?.maps_url || ''),
+  MAPS_URL: hasMaps ? mapsUrlEsc : '',
+  GPS_URL: hasMaps ? mapsUrlEsc : '',
   GBP_URL: escAttr(BOUTIQUE.contact?.google_business_url || ''),
+  MAPS_LINK_INDEX: hasMaps
+    ? `<a class="section__link li-inline u-mt-4" href="${mapsUrlEsc}" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>`
+    : `<p class="stock-ligne__date u-mt-4">${escHtml(BOUTIQUE.contact?.adresse_ligne1 || '')}${BOUTIQUE.contact?.adresse_ligne2 ? ' · ' + escHtml(BOUTIQUE.contact.adresse_ligne2) : ''}</p>`,
+  MAPS_BTN_BOUTIQUE: hasMaps
+    ? `<a class="btn btn--ghost btn--block u-mt-5" href="${mapsUrlEsc}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Ouvrir dans Google Maps</a>`
+    : '',
+  MAPS_INLINE_CONTACT: hasMaps
+    ? ` — <a href="${mapsUrlEsc}" target="_blank" rel="noopener">Google Maps</a>`
+    : '',
+  INSTA_LINK_VU: hasInsta
+    ? `<a class="section__link" href="${instaUrlEsc}" target="_blank" rel="noopener">@${instaLabel} →</a>`
+    : '',
+  INSTA_CTA_INDEX: hasInsta
+    ? `<a class="btn btn--ghost u-mt-5" href="${instaUrlEsc}" target="_blank" rel="noopener">Ouvrir @${instaLabel}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/></svg></a>`
+    : `<p class="stock-ligne__date u-mt-5">${reseauxFallback || 'Suivez nos arrivages sur nos réseaux et WhatsApp.'}</p>`,
+  INSTA_LI_CONTACT: hasInsta
+    ? `<li>Instagram : <a href="${instaUrlEsc}" target="_blank" rel="noopener">@${instaLabel}</a></li>`
+    : `<li>Instagram : ${instaLabel}</li>`,
+  INSTA_LI_FOOTER: hasInsta
+    ? `<li><a href="${instaUrlEsc}" rel="me noopener" target="_blank">Instagram @${instaLabel}</a></li>`
+    : `<li>Instagram : ${instaLabel}</li>`,
+  INSTA_FAQ_TEXT: hasInsta
+    ? `abonne-toi au compte Instagram <a href="${instaUrlEsc}" target="_blank" rel="noopener">@${instaLabel}</a>`
+    : `suis notre page Instagram <strong>${instaLabel}</strong> ou écris-nous sur WhatsApp`,
   ANNONCE: escHtml(BOUTIQUE.annonce_drop || ''),
   STOCK_MAJ: escHtml(BOUTIQUE.stock_maj || ''),
   STOCK_MAJ_FR: BOUTIQUE.stock_maj ? new Date(BOUTIQUE.stock_maj + 'T00:00:00').toLocaleDateString('fr-FR') : '',
@@ -222,7 +265,7 @@ function renderCards(produits) {
         '<span class="produit-card__body">' +
           '<span class="badge ' + stock.cls + '"><span class="dot" aria-hidden="true"></span>' + stock.label + '</span>' +
           '<span class="produit-card__nom">' + escHtml(p.nom) + '</span>' +
-          '<span class="produit-card__prix">' + escHtml(eur(p.prix_cents)) + '</span>' +
+          '<span class="produit-card__prix">' + escHtml(fcfa(p.prix_fcfa ?? p.prix_cents ?? 0)) + '</span>' +
         '</span>' +
       '</a>'
     );
@@ -364,11 +407,11 @@ for (const p of produitsActifs) {
   const tokens = {
     ...baseTokens,
     TITLE: escAttr(p.nom + ' — ' + BOUTIQUE.nom),
-    DESCRIPTION: escAttr(p.nom + ' en boutique ' + (BOUTIQUE.ville || BOUTIQUE.contact?.adresse_ville || '') + '. ' + eur(p.prix_cents) + '. Voir les tailles disponibles et réserver en click & collect.'),
+    DESCRIPTION: escAttr(p.nom + ' en boutique ' + (BOUTIQUE.ville || BOUTIQUE.contact?.adresse_ville || '') + '. ' + fcfa(p.prix_fcfa ?? p.prix_cents ?? 0) + '. Voir les tailles disponibles et réserver en click & collect.'),
     CANONICAL: DOMAIN + '/' + file,
     PAGE: 'article',
     OG_TITLE: escAttr(p.nom + ' — ' + BOUTIQUE.nom),
-    OG_DESCRIPTION: escAttr('Voir les tailles disponibles en boutique et réserver en 1 tap. ' + eur(p.prix_cents)),
+    OG_DESCRIPTION: escAttr('Voir les tailles disponibles en boutique et réserver en 1 tap. ' + fcfa(p.prix_fcfa ?? p.prix_cents ?? 0)),
     OG_IMAGE: DOMAIN + '/' + photo,
     OG_IMAGE_WIDTH: String(photoDim.width),
     OG_IMAGE_HEIGHT: String(photoDim.height),
@@ -383,7 +426,7 @@ for (const p of produitsActifs) {
     ARTICLE_PHOTO_H: String(photoDim.height),
     ARTICLE_BADGE_CLS: stock.cls,
     ARTICLE_BADGE_LABEL: stock.label,
-    ARTICLE_PRIX: escHtml(eur(p.prix_cents)),
+    ARTICLE_PRIX: escHtml(fcfa(p.prix_fcfa ?? p.prix_cents ?? 0)),
     ARTICLE_DESCRIPTION: escHtml(p.description || ''),
     ARTICLE_VIGNETTES_HTML: vignettesHtml,
     ARTICLE_TAILLES_HTML: taillesHtml,

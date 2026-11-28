@@ -6,7 +6,7 @@
 
 /* ---------- Helpers partagés ---------- */
 window.TDR = (function () {
-  const eur = (cents) => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+  const fcfa = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
 
   const STOCK = {
     en_stock: { cls: 'badge--en_stock', label: 'En stock' },
@@ -33,7 +33,7 @@ window.TDR = (function () {
         '<span class="produit-card__body">' +
           badgeHTML(p.stock) +
           '<span class="produit-card__nom">' + echapper(p.nom) + '</span>' +
-          '<span class="produit-card__prix">' + eur(p.prix_cents) + '</span>' +
+          '<span class="produit-card__prix">' + fcfa(p.prix_fcfa ?? p.prix_cents ?? 0) + '</span>' +
         '</span>' +
       '</a>'
     );
@@ -48,7 +48,7 @@ window.TDR = (function () {
     }).then((d) => Array.isArray(d) ? d : (d && Array.isArray(d.produits) ? d.produits : []));
   };
 
-  return { eur, STOCK, badgeHTML, carteHTML, chargerProduits, echapper, articleUrl };
+  return { fcfa, eur: fcfa, STOCK, badgeHTML, carteHTML, chargerProduits, echapper, articleUrl };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {

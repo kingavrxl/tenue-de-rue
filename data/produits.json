@@ -4,7 +4,7 @@
       "id": "EXEMPLE-jogger-cargo-noir",
       "nom": "Jogger cargo — noir",
       "categorie": "Joggers",
-      "prix_cents": 4900,
+      "prix_fcfa": 15000,
       "couleurs": [
         "noir"
       ],
@@ -26,7 +26,7 @@
       "id": "EXEMPLE-jogger-tech-gris",
       "nom": "Jogger tech — gris anthracite",
       "categorie": "Joggers",
-      "prix_cents": 5500,
+      "prix_fcfa": 18000,
       "couleurs": [
         "gris"
       ],
@@ -47,7 +47,7 @@
       "id": "EXEMPLE-baggy-denim-brut",
       "nom": "Baggy denim brut",
       "categorie": "Baggies",
-      "prix_cents": 6200,
+      "prix_fcfa": 20000,
       "couleurs": [
         "brut"
       ],
@@ -68,7 +68,7 @@
       "id": "EXEMPLE-baggy-kaki",
       "nom": "Baggy cargo kaki",
       "categorie": "Baggies",
-      "prix_cents": 5900,
+      "prix_fcfa": 18500,
       "couleurs": [
         "kaki"
       ],
@@ -90,7 +90,7 @@
       "id": "EXEMPLE-survetement-noir-creme",
       "nom": "Survêtement 2 pièces — noir/crème",
       "categorie": "Survêtements",
-      "prix_cents": 12000,
+      "prix_fcfa": 35000,
       "couleurs": [
         "noir",
         "crème"
@@ -113,7 +113,7 @@
       "id": "EXEMPLE-survetement-gris-chine",
       "nom": "Survêtement gris chiné",
       "categorie": "Survêtements",
-      "prix_cents": 11000,
+      "prix_fcfa": 32000,
       "couleurs": [
         "gris"
       ],
@@ -133,7 +133,7 @@
       "id": "EXEMPLE-body-manches-longues-noir",
       "nom": "Body manches longues — noir",
       "categorie": "Bodys",
-      "prix_cents": 3900,
+      "prix_fcfa": 10000,
       "couleurs": [
         "noir"
       ],
@@ -155,7 +155,7 @@
       "id": "EXEMPLE-body-poitrine-reve",
       "nom": "Body imprimé poitrine — crème",
       "categorie": "Bodys",
-      "prix_cents": 4200,
+      "prix_fcfa": 12000,
       "couleurs": [
         "crème"
       ],
@@ -175,7 +175,7 @@
       "id": "EXEMPLE-casquette-5panel-noir",
       "nom": "Casquette 5 panneaux — noir",
       "categorie": "Accessoires",
-      "prix_cents": 2500,
+      "prix_fcfa": 7500,
       "couleurs": [
         "noir"
       ],
@@ -194,7 +194,7 @@
       "id": "EXEMPLE-chaussettes-crew-3paires",
       "nom": "Chaussettes crew — pack 3 paires",
       "categorie": "Accessoires",
-      "prix_cents": 1800,
+      "prix_fcfa": 5000,
       "couleurs": [
         "noir",
         "crème",
@@ -215,7 +215,7 @@
       "id": "EXEMPLE-bandeau-headband-noir",
       "nom": "Headband brodé — noir",
       "categorie": "Accessoires",
-      "prix_cents": 1500,
+      "prix_fcfa": 4000,
       "couleurs": [
         "noir"
       ],
@@ -234,7 +234,7 @@
       "id": "EXEMPLE-jogger-pinstripe-creme",
       "nom": "Jogger pinstripe — crème",
       "categorie": "Joggers",
-      "prix_cents": 5200,
+      "prix_fcfa": 16000,
       "couleurs": [
         "crème"
       ],

@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
       selectArticle.innerHTML = '<option value="">Choisis une pièce…</option>';
       actifs.forEach((p) => {
         const opt = document.createElement('option');
-        const etiquette = p.stock === 'rupture' ? p.nom + ' — rupture' : p.nom + ' — ' + window.TDR.eur(p.prix_cents);
+        const etiquette = p.stock === 'rupture' ? p.nom + ' — rupture' : p.nom + ' — ' + window.TDR.fcfa(p.prix_fcfa ?? p.prix_cents ?? 0);
         opt.value = p.nom;
         opt.textContent = etiquette;
         mapParNom.set(p.nom, p);
